@@ -179,6 +179,15 @@
           }
         }
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "name": "How Loud Hanger’s Free-Tier Automated Shop System Works",
+      "description": "28-second walkthrough of a practice shop running on free-tier tools—from product listing to approved daily posting across 7+ channels, even with your PC off.",
+      "thumbnailUrl": "https://loudhanger.com/social/demo-poster.jpg",
+      "contentUrl": "https://loudhanger.com/social/demo-system-16x9.mp4",
+      "uploadDate": "2026-12-28",
+      "duration": "PT28S"
     }
   ]
 }
@@ -315,6 +324,13 @@ section{padding-block:clamp(56px,7.5vw,96px)}
 .calc-card.savings .c-note{color:var(--plum);font-weight:650}
 .stack-strip .small{margin-top:14px;font-size:14px}
 
+.watch-sec{background:var(--sky);border-top:4px solid var(--plum);border-bottom:4px solid var(--plum)}
+.watch-head{max-width:62ch;margin-bottom:26px}
+.watch-head p{margin-top:12px;font-size:19px}
+.video-frame{border:4px solid var(--plum);border-radius:22px;overflow:hidden;box-shadow:8px 8px 0 var(--plum);background:var(--plum);aspect-ratio:16/9}
+.video-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.watch-cap{margin-top:16px;font-size:15px;color:var(--plum);font-weight:600}
+
 .steps{background:var(--plum);color:var(--white)}
 .steps ol{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
 .steps li{counter-increment:s}
@@ -431,6 +447,7 @@ footer :focus-visible{outline-color:var(--plum)}
   <div class="nav-links">
    <a href="#samples">Samples</a>
    <a href="#calc">Savings</a>
+   <a href="#watch">Watch</a>
    <a href="#how">How it works</a>
    <a href="#price">Pricing</a>
    <a href="#questions">FAQ</a>
@@ -527,6 +544,20 @@ footer :focus-visible{outline-color:var(--plum)}
   </div>
   <p class="small">Illustrative estimate based on typical list prices. Free-tier limits as of December 2026; third parties can change pricing.</p>
  </div>
+</div></section>
+
+<section class="watch-sec" id="watch"><div class="wrap">
+ <div class="watch-head">
+  <h2>See the full automated stack run</h2>
+  <p>28-second walkthrough of a practice shop running on free-tier tools—from product listing to approved daily posting across 7+ channels, even with your PC off.</p>
+ </div>
+ <div class="video-frame reveal">
+  <video controls preload="metadata" playsinline poster="social/demo-poster.jpg" aria-label="Loud Hanger automated free-tier shop system walkthrough">
+   <source src="social/demo-system-16x9.mp4" type="video/mp4">
+   Your browser doesn’t support HTML5 video. <a href="social/demo-system-16x9.mp4">Download the 28-second walkthrough (MP4)</a>.
+  </video>
+ </div>
+ <p class="watch-cap">Practice shop demo with AI voiceover · Built on the exact free-tier stack I run for my own Fourthwall shop. Free-tier limits as of December 2026.</p>
 </div></section>
 
 <section class="steps" id="how"><div class="wrap">
