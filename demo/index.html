@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample Delivery Pack — Loud Hanger by Devin Sohmer</title>
+<meta name="description" content="Practice shop sample showing the exact weekly 5-platform AI draft packet, approval workflow, and free-tier tool stack delivered by Loud Hanger by Devin Sohmer.">
+<link rel="canonical" href="https://loudhanger.com/demo/">
+<meta property="og:title" content="Sample Delivery Pack — Loud Hanger by Devin Sohmer">
+<meta property="og:description" content="See one real product listing turned into a verified 5-platform draft packet, approval queue, and $0/mo tool stack.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://loudhanger.com/demo/">
+<meta property="og:image" content="https://loudhanger.com/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffc21a'/%3E%3Cpath d='M26 18a6 6 0 1 1 8 6c-2 1-2 2-2 5L10 44c-3 2-2 5 1 5h42c3 0 4-3 1-5L32 29' fill='none' stroke='%233a0f3f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffc21a;--plum:#3a0f3f;--pink:#ff7bac;--sky:#8fd6ff;--red:#e8432e;--white:#ffffff;--soft:#fff8e1;--border:3px solid var(--plum)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hanken Grotesk",system-ui,-apple-system,sans-serif;color:var(--plum);background:var(--white);line-height:1.55}
+.wrap{width:min(1040px,92%);margin-inline:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Bagel Fat One",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 12px}
+h1{font-size:clamp(34px,6vw,58px)}
+h2{font-size:clamp(26px,4vw,38px)}
+h3{font-size:clamp(20px,2.6vw,26px)}
+.nav-bar{background:var(--gold);border-bottom:4px solid var(--plum);position:sticky;top:0;z-index:20}
+nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Bagel Fat One",serif;font-size:22px}
+.mark svg{width:34px;height:28px;fill:none;stroke:var(--plum);stroke-linecap:round;stroke-linejoin:round}
+.mark small{display:block;font-family:"Hanken Grotesk",sans-serif;font-size:12px;font-weight:700;margin-top:-2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--plum);color:#fff;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:999px;border:3px solid var(--plum);box-shadow:0 4px 0 rgba(58,15,63,.25);transition:transform .12s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.outline{background:var(--white);color:var(--plum)}
+.btn.sm{padding:8px 14px;font-size:14px}
+header.hero{background:var(--gold);padding:clamp(42px,6vw,76px) 0 48px;border-bottom:4px solid var(--plum)}
+.badge{display:inline-block;background:var(--pink);color:var(--plum);font-weight:800;font-size:13px;letter-spacing:.03em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:2px solid var(--plum);margin-bottom:16px}
+.hero p.lead{font-size:clamp(17px,2.2vw,20px);max-width:62ch;margin:14px 0 0;font-weight:600}
+section{padding:clamp(40px,5.5vw,64px) 0}
+section.alt{background:var(--soft);border-block:3px solid var(--plum)}
+.card{background:var(--white);border:var(--border);border-radius:20px;padding:clamp(18px,3vw,28px);box-shadow:6px 6px 0 var(--plum)}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.fact-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.fact-list li{padding:8px 12px;background:var(--soft);border:2px solid var(--plum);border-radius:10px;font-weight:600}
+.fact-list li.oos{background:#ffe8e5;border-color:var(--red)}
+.pill{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:4px 10px;border-radius:999px;border:2px solid var(--plum);background:var(--sky);margin-bottom:10px}
+.pill.pink{background:var(--pink)}
+.pill.gold{background:var(--gold)}
+.pill.red{background:#ffe8e5;border-color:var(--red);color:#9f1b0d}
+pre.draft{background:#fcf9f2;border:2px dashed var(--plum);border-radius:12px;padding:14px;white-space:pre-wrap;font-family:"Hanken Grotesk",sans-serif;font-size:15px;margin:0}
+table{width:100%;border-collapse:collapse;background:var(--white);border:var(--border);border-radius:14px;overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-bottom:2px solid rgba(58,15,63,.16);font-size:15px}
+th{background:var(--plum);color:#fff;font-weight:800}
+tr:last-child td{border-bottom:none}
+.total-row td{font-weight:800;background:var(--soft);border-top:3px solid var(--plum)}
+.note{font-size:14px;opacity:.85;margin-top:12px}
+footer{background:var(--gold);border-top:4px solid var(--plum);padding:clamp(44px,6vw,72px) 0 36px;text-align:left}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="nav-bar">
+ <nav class="wrap" aria-label="Demo Navigation">
+  <a class="mark" href="/">
+   <svg viewBox="0 0 72 60" aria-hidden="true"><path d="M28 12a8 8 0 1 1 11 8c-3 1-3 3-3 7L7 46c-4 3-3 8 2 8h54c5 0 6-5 2-8L36 27" stroke-width="7"/></svg>
+   <span>Loud Hanger<small>by Devin Sohmer</small></span>
+  </a>
+  <a class="btn outline sm" href="/">← Back to main site</a>
+ </nav>
+</div>
+
+<header class="hero">
+ <div class="wrap">
+  <span class="badge">Practice Shop Sample · Not a Client Case Study</span>
+  <h1>See exactly what lands in your inbox every week.</h1>
+  <p class="lead">One verified product listing goes in. Five platform-ready drafts, alt text, hashtags, and a short vertical video prompt come out. Built on the exact $0/mo free-tier stack I use for my own Fourthwall shop.</p>
+ </div>
+</header>
+
+<main>
+<section>
+ <div class="wrap">
+  <h2>1. Source product listing (verified facts only)</h2>
+  <p>Before AI writes a single word, we pull your live store feed (Fourthwall RSS or Shopify JSON) so captions only use in-stock options and real listing facts. No guessing.</p>
+  <div class="card">
+   <span class="pill gold">Practice Listing</span>
+   <h3>Midnight Express Heavyweight Tee</h3>
+   <ul class="fact-list">
+    <li><strong>Price:</strong> $29.99 USD</li>
+    <li><strong>Material stated in listing:</strong> Heavyweight cotton</li>
+    <li><strong>In-stock colors:</strong> Black, Cream, Slate</li>
+    <li><strong>In-stock sizes:</strong> S, M, L, XL, 2XL</li>
+    <li class="oos"><strong>Size 3XL — Out of stock:</strong> Automatically stripped from the prompt so AI never advertises a missing size.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="wrap">
+  <h2>2. Your Monday 5-platform draft packet</h2>
+  <p>This is what lands in your own Google Drive folder for review every week. Plain text, zero fluff, copy-paste ready.</p>
+  <div class="grid-2">
+   <div class="card">
+    <span class="pill pink">Instagram Caption</span>
+    <pre class="draft">Some shirts stay folded in the drawer. This one gets grabbed first.
+
+The Midnight Express Heavyweight Tee ($29.99) comes in Black, Cream, and Slate, sizes S to 2XL. Heavyweight cotton, built for late errands and weekend coffee runs.
+
+Which color are you grabbing? Link in bio.</pre>
+   </div>
+   <div class="card">
+    <span class="pill">TikTok Caption</span>
+    <pre class="draft">POV: you found the one tee you actually reach for every morning.
+Midnight Express Heavyweight Tee — Black, Cream, or Slate (S to 2XL). Link in bio.</pre>
+   </div>
+   <div class="card">
+    <span class="pill gold">Pinterest Title &amp; Description</span>
+    <pre class="draft">Title: Midnight Express Heavyweight Tee — Black, Cream &amp; Slate
+Description: Heavyweight cotton graphic tee priced at $29.99. In-stock sizes S through 2XL. Tap through to check colors and sizing.</pre>
+   </div>
+   <div class="card">
+    <span class="pill">YouTube Shorts Title &amp; Description</span>
+    <pre class="draft">Title: Heavyweight Cotton Tee Check: Midnight Express
+Description: Quick look at the Midnight Express Heavyweight Tee ($29.99). Available in Black, Cream, and Slate, sizes S to 2XL. Full listing link is on our channel page.</pre>
+   </div>
+   <div class="card">
+    <span class="pill pink">Bluesky / X Post</span>
+    <pre class="draft">New favorite rotation tee: Midnight Express Heavyweight Tee ($29.99).
+Heavyweight cotton in Black, Cream, and Slate. Sizes S to 2XL in stock now. Which color wins?</pre>
+   </div>
+   <div class="card">
+    <span class="pill gold">Hashtags &amp; Alt Text</span>
+    <pre class="draft">Hashtags: #GraphicTee #HeavyweightCotton #IndieBrand #CreatorMerch #SmallShop #EverydayTee #StreetwearBasics #ShopSmall
+
+Alt text: Midnight Express Heavyweight Tee laid flat showing its crisp front print.</pre>
+   </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+   <span class="pill">8-Second 9:16 Vertical Video Prompt</span>
+   <pre class="draft">Vertical 9:16 product clip, 7 seconds, starting directly from the Midnight Express Heavyweight Tee flat-lay photo. Gentle handheld camera push-in toward the chest print, soft natural window light moving slightly across the heavyweight cotton texture. Keep the shirt shape, color, and print 100% identical to the source image. No people, no hands, no on-screen text, no added logos, no discount claims.</pre>
+   <p class="note">Reminder: whenever you publish AI voice or AI video, turn on the platform's built-in AI content label.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>3. How approval works ("Nothing posts without you")</h2>
+  <div class="grid-2">
+   <div class="card">
+    <span class="pill gold">Starter ($349) &amp; Shop Launch ($595 first 3, then $749)</span>
+    <h3>Manual review, zero auto-posting</h3>
+    <p>Every week, verified in-stock product packets land in your Google Drive. You read, tweak anything you like, and post only what you choose. Nothing publishes automatically.</p>
+   </div>
+   <div class="card">
+    <span class="pill pink">The Full System (Custom quote)</span>
+    <h3>Approved-only daily queue</h3>
+    <p>Posts live inside a private GitHub repo you own (<code>queue.json</code>). A free GitHub Actions runner checks the schedule daily and posts <strong>only rows you already approved</strong> across your connected channels, even when your PC is off.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="wrap">
+  <h2>4. Monthly tool bill teardown ($0/mo stack)</h2>
+  <p>Why rent five subscriptions when free tiers already handle a small shop?</p>
+  <table>
+   <thead>
+    <tr>
+     <th>Job</th>
+     <th>Typical Paid Stack</th>
+     <th>Loud Hanger Setup</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Storefront &amp; fulfillment</td>
+     <td>$39/mo (Shopify Basic)</td>
+     <td><strong>$0/mo</strong> (Fourthwall) <em>or Shopify + Printful if preferred</em></td>
+    </tr>
+    <tr>
+     <td>Weekly automation runner</td>
+     <td>$29/mo (Zapier / Make)</td>
+     <td><strong>$0/mo</strong> (GitHub Actions stdlib Python)</td>
+    </tr>
+    <tr>
+     <td>Social scheduler</td>
+     <td>$25/mo (Paid scheduler)</td>
+     <td><strong>$0/mo</strong> (Buffer Free 3 slots + GitHub Actions)</td>
+    </tr>
+    <tr>
+     <td>Welcome email &amp; list</td>
+     <td>$20/mo (Email tier)</td>
+     <td><strong>$0/mo</strong> (Klaviyo Free or Kit Free)</td>
+    </tr>
+    <tr class="total-row">
+     <td>Total monthly tools</td>
+     <td>$113/mo ($1,356/yr)</td>
+     <td><strong>$0/mo in tool bills</strong>*</td>
+    </tr>
+   </tbody>
+  </table>
+  <p class="note">*You only cover your own AI subscription (~$20/mo for Claude or Google Antigravity) plus optional extras like a custom domain or voice/video credits. Free-tier limits as of December 2026; third parties can change pricing.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <h2>Want a free sample draft using your real shop?</h2>
+  <p style="max-width:58ch;font-size:18px;font-weight:600;margin:0">Send me your store link through the 2-minute form or email me directly. No card, no pushy call, and nothing is ever posted without your yes.</p>
+  <div class="acts">
+   <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSceKuU1m_oNP030EcJLfBuueNFHYHQvjYsvNN2gL9vtBBtI1Q/viewform" target="_blank" rel="noopener noreferrer">Start the 2-minute shop form</a>
+   <a class="btn outline" href="mailto:loudhanger@gmail.com?subject=Sample%20draft%20request&amp;body=Hi%20Devin%2C%0A%0AHere%E2%80%99s%20my%20shop%3A%20">Email Devin</a>
+   <a class="btn outline" href="/">Back to loudhanger.com</a>
+  </div>
+  <p class="note">Loud Hanger by Devin Sohmer · San Antonio, TX · Practice sample shown above for illustration.</p>
+ </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "68ffec9e700347fe8ff3dc12229c917f"}'></script>
+</body>
+</html>
