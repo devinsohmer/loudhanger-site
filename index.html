@@ -487,25 +487,67 @@ section{padding:72px 0}
 .small{font-size:13px;color:var(--muted)}
 
 /* Section 3: Watch Band (Deep Plum Theater) */
-.watch-sec{background:var(--plum);color:#fff}
-.watch-sec .sec-kicker{background:var(--pink);color:var(--plum-deep)}
-.watch-sec h2{color:#fff}
-.watch-sec .lead{color:rgba(255,255,255,.82)}
-.video-frame{max-width:920px;margin:0 auto;border-radius:22px;overflow:hidden;border:3px solid var(--marigold);box-shadow:0 24px 60px rgba(0,0,0,.38);background:#000;line-height:0}
-.video-frame video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
-.watch-cap{text-align:center;color:rgba(255,255,255,.72);font-size:13.5px;margin-top:14px}
+/* Piece 2a: the demo plays in a fitting room mirror */
+.watch-sec{background:#43144a url(assets/rail/paper.webp) 0 0/420px;background-blend-mode:multiply;color:#fff;padding:64px 0 70px;overflow:hidden}
+.watch-sec .sec-kicker{background:var(--pink);color:var(--plum-deep);font-size:14px}
+.watch-sec h2{color:#fff;font-size:clamp(32px,4.2vw,52px)}
+.watch-sec .lead{color:rgba(255,255,255,.88)}
+.fit{--k:.40;--open:.19;position:relative;max-width:1100px;margin:0 auto;padding:78px 134px 0}
+.video-frame{position:relative;line-height:0;background:#000;box-shadow:0 0 0 2px #1c0620}
+.video-frame::before{content:"";position:absolute;inset:calc(var(--k)*-116px) calc(var(--k)*-154px) calc(var(--k)*-154px) calc(var(--k)*-116px);border:0 solid transparent;border-image:url(assets/make/frame.webp) 116 154 154 116/calc(var(--k)*116px) calc(var(--k)*154px) calc(var(--k)*154px) calc(var(--k)*116px) stretch;border-width:1px;pointer-events:none}
+.video-frame video{position:relative;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.drapes{position:absolute;inset:0 0 -58px;pointer-events:none;z-index:2}
+.rod{position:absolute;--h:70px;left:-26px;right:-26px;height:var(--h);top:calc(4.07% - var(--h)*.38);border:0 solid transparent;border-image:url(assets/make/rod.webp) 0 120 0 120 fill/0 calc(var(--h)*.76) stretch}
+.drape{position:absolute;top:0;bottom:0;width:51%;background:url(assets/make/curtain.webp) 0 0/100% 100% no-repeat;transform:scaleX(var(--open));transition:transform 1.7s cubic-bezier(.22,.9,.28,1.02)}
+.drape-l{left:0;transform-origin:0 0}
+.drape-r{right:0;transform-origin:100% 0;transition-duration:1.95s}
+.fit.shut .drape{transform:scaleX(1)}
+.watch-cap{text-align:center;color:rgba(255,255,255,.84);font-size:15px;line-height:1.5;max-width:46em;margin:92px auto 0}
 
-/* Section 4: Steps */
-.steps{background:var(--cream)}
-.step-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
-.step-btn{text-align:left;background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;font-family:Hanken,sans-serif;transition:all .14s ease}
-.step-btn .s-num{display:block;font-family:Bagel,sans-serif;font-size:20px;color:var(--plum);opacity:.45}
-.step-btn .s-title{display:block;font-weight:800;font-size:16px;color:var(--plum);margin-top:2px}
-.step-btn[aria-pressed="true"]{background:var(--marigold);border-color:var(--plum);box-shadow:0 6px 0 var(--plum);transform:translateY(-2px)}
-.step-btn[aria-pressed="true"] .s-num{opacity:1}
-.step-detail{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff;border:2.5px solid var(--plum);border-radius:var(--r);padding:26px}
-.step-detail h3{font-size:22px;color:var(--plum);margin-bottom:8px}
-.step-detail p{color:var(--muted);font-size:16px}
+/* Piece 2b: a shirt gets made on the cutting table, one stage per step */
+.steps{padding:64px 0 60px;color:var(--plum-deep);background:linear-gradient(rgba(255,255,255,.5) 0 0) 0 0/100% 0 no-repeat,linear-gradient(90deg,rgba(255,255,255,.55) 1.5px,transparent 1.5px) 50% 0/64px 64px,linear-gradient(rgba(255,255,255,.55) 1.5px,transparent 1.5px) 50% 0/64px 64px,linear-gradient(90deg,rgba(255,255,255,.24) 1px,transparent 1px) 50% 0/16px 16px,linear-gradient(rgba(255,255,255,.24) 1px,transparent 1px) 50% 0/16px 16px,#8fd6ff}
+.steps .sec-head{margin-bottom:26px}
+.steps .sec-kicker{font-size:14px;background:#fff}
+.steps h2{font-size:clamp(32px,4.2vw,52px)}
+.step-tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:0 6px 8px;padding:15px 0 17px;transform:rotate(-.5deg);background:repeating-linear-gradient(90deg,var(--plum) 0 2px,transparent 2px 25%) 0 0/100% 26px no-repeat,repeating-linear-gradient(90deg,var(--plum) 0 1.5px,transparent 1.5px 2.5%) 0 0/100% 11px no-repeat,repeating-linear-gradient(90deg,var(--plum) 0 1.5px,transparent 1.5px 2.5%) 0 100%/100% 11px no-repeat,linear-gradient(rgba(255,255,255,.34),transparent 22% 74%,rgba(130,60,0,.26)),#ffc21a;box-shadow:5px 9px 9px rgba(10,50,90,.38),1px 2px 2px rgba(10,50,90,.4)}
+.step-tabs::before,.step-tabs::after{content:"";position:absolute;top:-2px;bottom:-2px;width:13px;border-radius:2px;background:linear-gradient(90deg,#7b5517,#f7dc8f 35%,#c79a3c 65%,#7b5517);box-shadow:1px 2px 3px rgba(10,50,90,.4)}
+.step-tabs::before{left:-9px}.step-tabs::after{right:-9px}
+.step-btn{display:flex;flex-direction:column;justify-content:flex-start;position:relative;z-index:1;min-height:76px;padding:12px 10px 8px 18px;border:0;background:none;text-align:left;cursor:pointer;font-family:Hanken,sans-serif;color:var(--plum);-webkit-tap-highlight-color:transparent}
+.step-btn .s-num{display:block;font:400 30px/1 Bagel,sans-serif}
+.step-btn .s-title{display:block;font-weight:800;font-size:17px;line-height:1.2;margin-top:5px}
+.step-btn:focus-visible{outline:3px solid var(--plum);outline-offset:-4px;border-radius:8px}
+.step-mark{position:absolute;left:0;top:14px;bottom:15px;width:25%;padding:0 7px;transform:translateX(calc(var(--i,0)*100%));transition:transform .5s cubic-bezier(.3,1.25,.5,1);pointer-events:none}
+.step-mark svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1.5px .6px rgba(90,20,0,.5))}
+.step-mark rect{fill:#ffe391;stroke:#d5281a;stroke-width:3.4;stroke-dasharray:11 6;stroke-linecap:round}
+.bench{display:grid;grid-template-columns:1.32fr 1fr;gap:10px 34px;align-items:center}
+.bench-pic{position:relative;aspect-ratio:4/3;margin:0 -10px 0 -34px}
+.bench-pic img{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden}
+.bench-pic img.on{opacity:1;visibility:visible;animation:laid .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes laid{from{opacity:0;transform:translate(-14px,-20px) scale(1.06) rotate(-2deg)}55%{opacity:1}to{transform:none}}
+.step-detail{display:block;padding:34px 32px 30px;transform:rotate(.7deg);background:linear-gradient(100deg,rgba(255,255,255,.5),transparent 55%,rgba(160,120,60,.13)),url(assets/rail/paper.webp) 0 0/320px,#fbf3e2;box-shadow:10px 14px 16px rgba(10,50,90,.32),2px 3px 3px rgba(10,50,90,.3)}
+.step-detail::before{content:"";position:absolute;left:50%;top:-9px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffd9d0 0 9%,#f0543f 24%,#c72a19 62%,#8d1509);box-shadow:7px 9px 5px rgba(60,20,0,.34)}
+.step-detail h3{font-size:25px;color:var(--plum);margin-bottom:6px}
+.step-detail p{color:var(--ink);font-size:18px;line-height:1.5}
+.step-detail>div+div{margin-top:20px;padding-top:20px;border-top:2px dashed rgba(58,15,63,.34)}
+.steps .time-note{font-size:18px;font-weight:800;color:var(--plum);margin-top:14px}
+@media (min-width:861px){.step-detail{min-height:352px}}
+@media (max-width:860px){
+ .watch-sec{padding:48px 0 48px}
+ .fit{--k:.2;--open:.085;margin-inline:-16px;padding:50px 30px 0}
+ .drapes{inset:0 0 -34px}.rod{--h:42px;left:-30px;right:-30px}
+ .watch-cap{margin-top:62px}
+ .steps{padding:48px 0 44px}
+ .step-tabs{margin-inline:2px}
+ .step-btn{padding:9px 4px 8px 11px;min-height:92px}
+ .step-btn .s-num{font-size:26px}.step-btn .s-title{font-size:14.5px;line-height:1.16}
+ .step-mark{padding:0 3px}
+ .bench{display:block}
+ .bench-pic{margin:4px -14px -4px}
+ .step-detail{padding:30px 22px 24px}
+}
+@media (min-width:521px) and (max-width:860px){.fit{--k:.28;--open:.13;padding:60px 92px 0}.step-btn{min-height:76px}}
+@media (prefers-reduced-motion:reduce){.drape,.step-mark{transition:none}.bench-pic img.on{animation:none}}
+.js .watch-sec:not(.near) .drape,.js .watch-sec:not(.near){background-image:none}
 .time-note{margin-top:14px;font-weight:800;color:var(--plum);font-size:15px}
 
 /* Section 5: Pricing (Melius-inspired featured highlight) */
@@ -599,8 +641,7 @@ footer .mail{display:inline-block;font-size:20px;font-weight:800;color:var(--mar
 @media (max-width:720px){
  .nav-links a:not(.btn){display:none}
  .stack-tiles{grid-template-columns:repeat(2,1fr)}
- .tags,.matcher-grid,.step-detail{grid-template-columns:1fr}
- .step-tabs{grid-template-columns:repeat(2,1fr)}
+ .tags,.matcher-grid{grid-template-columns:1fr}
  .feat-grid{grid-template-columns:1fr}
  section{padding:52px 0}
 }
@@ -769,12 +810,13 @@ footer .mail{display:inline-block;font-size:20px;font-weight:800;color:var(--mar
   <h2>See the full automated stack run</h2>
   <p class="lead">Walkthrough of a practice shop running on free-tier tools—from product listing to approved daily posting across 7+ channels, even with your PC off.</p>
  </div>
- <div class="video-frame reveal">
+ <div class="fit" id="fit"><div class="video-frame">
   <video controls preload="metadata" playsinline poster="social/demo-poster.jpg" aria-label="Loud Hanger automated free-tier shop system walkthrough">
    <source src="social/demo-system-16x9.mp4" type="video/mp4">
    Your browser doesn’t support HTML5 video. <a href="social/demo-system-16x9.mp4">Download the 28-second walkthrough (MP4)</a>.
   </video>
  </div>
+ <div class="drapes" aria-hidden="true"><div class="rod"></div><div class="drape drape-l"></div><div class="drape drape-r"></div></div></div>
  <p class="watch-cap">Practice shop demo with AI voiceover · Built on the exact free-tier stack I run for my own Fourthwall shop. Free-tier limits as of December 2026.</p>
 </div></section>
 
@@ -789,10 +831,14 @@ footer .mail{display:inline-block;font-size:20px;font-weight:800;color:var(--mar
   <button class="step-btn" type="button" aria-pressed="false"><span class="s-num">02</span><span class="s-title">Build in your accounts</span></button>
   <button class="step-btn" type="button" aria-pressed="false"><span class="s-num">03</span><span class="s-title">Review &amp; test</span></button>
   <button class="step-btn" type="button" aria-pressed="false"><span class="s-num">04</span><span class="s-title">Full handoff</span></button>
+  <span class="step-mark" aria-hidden="true"><svg><rect x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="9" style="width:calc(100% - 2px);height:calc(100% - 2px)"/></svg></span>
  </div>
- <div class="step-detail reveal" id="stepDetail" aria-live="polite">
+ <div class="bench">
+ <div class="bench-pic" id="benchPic" aria-hidden="true"><img src="assets/make/step1.webp" width="1140" height="855" alt="" loading="lazy" decoding="async" class=on><img src="assets/make/step2.webp" width="1140" height="855" alt="" loading="lazy" decoding="async"><img src="assets/make/step3.webp" width="1140" height="855" alt="" loading="lazy" decoding="async"><img src="assets/make/step4.webp" width="1140" height="855" alt="" loading="lazy" decoding="async"></div>
+ <div class="step-detail" id="stepDetail" aria-live="polite">
   <div><h3>What you do</h3><p id="stepYou">Share a link to your shop or finished artwork, tell me how your brand talks, where you post, and anything off-limits.</p></div>
   <div><h3>What Devin does</h3><p id="stepMe">Recommends Fourthwall vs. Shopify, confirms what fits your budget, and maps out the exact free-tier setup for your call.</p></div>
+ </div>
  </div>
  <p class="time-note">Starter takes about a week. Shop Launch takes about two.</p>
 </div></section>
@@ -1031,7 +1077,7 @@ $('resetName').addEventListener('click',()=>{$('customName').value='';setApprove
 $('approveBtn').addEventListener('click',()=>{setApproved(!approved);if(approved&&rail)setTimeout(()=>rail.jolt(openAt),110)});
 show();
 
-if('IntersectionObserver' in window){document.documentElement.classList.add('js');const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('near');near.unobserve(e.target)}}),{rootMargin:'1100px 0px'});near.observe($('calc'))}
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('near');near.unobserve(e.target)}}),{rootMargin:'1100px 0px'});near.observe($('calc'));near.observe($('watch'))}
 const calcPills=[...document.querySelectorAll('.calc-pill')];
 function updateCalc(){
  const saas=calcPills.reduce((sum,b)=>sum+(b.getAttribute('aria-pressed')==='true'?Number(b.dataset.cost):0),0);
@@ -1047,6 +1093,11 @@ const nudge=(el,d,ms)=>{if(still.matches||!el.animate)return;el.getAnimations().
 calcPills.forEach((b,i)=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');updateCalc();nudge($('billLong'),i%2?.8:-.8,1500);nudge($('saveTag'),i%2?-2.4:2.4,1700)}));
 updateCalc();
 
+// the curtain is drawn until you reach the mirror, then it opens once
+{const fit=$('fit'),vid=fit.querySelector('video'),open=()=>fit.classList.remove('shut');
+if('IntersectionObserver' in window&&!still.matches){fit.classList.add('shut');const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){open();io.disconnect()}},{threshold:.45});io.observe(vid)}
+['play','focus','pointerdown'].forEach(n=>vid.addEventListener(n,open))}
+
 const stepData=[
  {you:'Share a link to your shop or finished artwork, tell me how your brand talks, where you post, and anything off-limits.',me:'Recommends Fourthwall vs. Shopify, confirms what fits your budget, and maps out the exact free-tier setup for your call.'},
  {you:'Invite me as a collaborator and connect your own apps while I guide you. I never need your passwords.',me:'Builds your storefront, collections, products, free-tier workflows, and AI prompt workspace inside accounts you own.'},
@@ -1058,6 +1109,8 @@ stepBtns.forEach((b,i)=>b.addEventListener('click',()=>{
  stepBtns.forEach((x,j)=>x.setAttribute('aria-pressed',j===i));
  $('stepYou').textContent=stepData[i].you;
  $('stepMe').textContent=stepData[i].me;
+ $('benchPic').querySelectorAll('img').forEach((x,j)=>x.classList.toggle('on',j===i));
+ b.parentElement.style.setProperty('--i',i);
 }));
 
 const mState={shop:'have',scope:'drafts'};

@@ -11,3 +11,8 @@ Not published (see `.assetsignore`). The site loads the built files in `assets/r
 - `art/bill.py bill 40 .9` and `art/bill.py label 32 .7` (Blender `bpy`) render the hanger with its receipt, and one blank woven label.
 - `art/post.py` tints the six labels and makes the canvas and pink wall tiles.
 - The receipt is one picture cut in three with `border-image`, so the paper grows with its text.
+
+## Watch and How it works art (`assets/make`)
+- `art/curtain.py curtain|rod|frame` renders the fitting room curtain, brass rod and mirror frame. It reuses the setup at the top of `bill.py`.
+- `art/sheet.js` draws the pattern paper and tape measure textures. `art/table.py 1..4` renders the shirt at each step.
+- `art/post2.py` turns the renders into the files in `assets/make`.
