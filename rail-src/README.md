@@ -6,3 +6,8 @@ Not published (see `.assetsignore`). The site loads the built files in `assets/r
 - `art/`: how the clothes were made. `garments.py` sews and hangs each item (Blender 5.3 as a Python module), `tex.js` + `texpost.py` + `plaster.py` draw prints, stitching and wall, `export.py` packs `rail.bin`.
 - `?rail=force` on the page address runs the rail even without a graphics chip (for tests).
 - Browsers without a graphics chip, or too slow, keep the still picture or stop the motion. Tags always work.
+
+## Savings section art (`assets/bill`)
+- `art/bill.py bill 40 .9` and `art/bill.py label 32 .7` (Blender `bpy`) render the hanger with its receipt, and one blank woven label.
+- `art/post.py` tints the six labels and makes the canvas and pink wall tiles.
+- The receipt is one picture cut in three with `border-image`, so the paper grows with its text.
