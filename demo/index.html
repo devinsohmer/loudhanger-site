@@ -12,53 +12,126 @@
 <meta property="og:url" content="https://loudhanger.com/demo/">
 <meta property="og:image" content="https://loudhanger.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffc21a'/%3E%3Cpath d='M26 18a6 6 0 1 1 8 6c-2 1-2 2-2 5L10 44c-3 2-2 5 1 5h42c3 0 4-3 1-5L32 29' fill='none' stroke='%233a0f3f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#ffc21a;--plum:#3a0f3f;--pink:#ff7bac;--sky:#8fd6ff;--red:#e8432e;--white:#ffffff;--soft:#fff8e1;--border:3px solid var(--plum)}
+@font-face{font-family:Bagel;src:url(/assets/fonts/bagel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;src:url(/assets/fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--gold:#ffc21a;--plum:#3a0f3f;--deep:#230727;--pink:#ff7bac;--sky:#8fd6ff;--red:#d5281a;--paper:url(/assets/rail/paper.webp)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:"Hanken Grotesk",system-ui,-apple-system,sans-serif;color:var(--plum);background:var(--white);line-height:1.55}
-.wrap{width:min(1040px,92%);margin-inline:auto}
-a{color:inherit}
-h1,h2,h3{font-family:"Bagel Fat One",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 12px}
-h1{font-size:clamp(34px,6vw,58px)}
-h2{font-size:clamp(26px,4vw,38px)}
-h3{font-size:clamp(20px,2.6vw,26px)}
-.nav-bar{background:var(--gold);border-bottom:4px solid var(--plum);position:sticky;top:0;z-index:20}
-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
-.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Bagel Fat One",serif;font-size:22px}
-.mark svg{width:34px;height:28px;fill:none;stroke:var(--plum);stroke-linecap:round;stroke-linejoin:round}
-.mark small{display:block;font-family:"Hanken Grotesk",sans-serif;font-size:12px;font-weight:700;margin-top:-2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--plum);color:#fff;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:999px;border:3px solid var(--plum);box-shadow:0 4px 0 rgba(58,15,63,.25);transition:transform .12s ease}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:80px}
+body{margin:0;font:17px/1.55 Hanken,system-ui,-apple-system,sans-serif;color:var(--deep);background:#f4ead5;overflow-x:hidden}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto;position:relative}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:Bagel,Hanken,sans-serif;font-weight:400;line-height:1.06;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,64px);color:var(--plum)}
+h2{font-size:clamp(31px,4.3vw,50px);color:var(--plum)}
+h3{font-size:clamp(23px,2.7vw,31px);color:var(--plum)}
+section{padding:clamp(50px,6vw,78px) 0;position:relative}
+section h2+p{font-size:18.5px;max-width:42em;margin:0}
+
+/* cloth top bar, same as the home page */
+.nav-bar{position:sticky;top:0;z-index:20;background:linear-gradient(rgba(255,255,255,.2),transparent 40%,rgba(120,60,0,.16)),url(/assets/bill/canvas.webp) 0 0/84px,var(--gold);background-blend-mode:normal,multiply,normal;box-shadow:0 1px 0 #c98f00,0 5px 9px rgba(70,20,0,.26)}
+.nav-bar::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2.5px;background:repeating-linear-gradient(90deg,rgba(58,15,63,.24) 0 10px,transparent 10px 17px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:66px;padding:6px 0}
+.mark{display:flex;min-height:44px;align-items:center;gap:10px;text-decoration:none;font:400 21px/1 Bagel,sans-serif;color:var(--plum);white-space:nowrap}
+.mark svg{width:34px;height:28px;fill:none;stroke:var(--plum);stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mark small{display:block;font:700 11.5px/1.5 Hanken,sans-serif;opacity:.85}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:999px;background:var(--plum);color:#fff;border:2px solid var(--plum);font-weight:800;font-size:17px;text-decoration:none;transition:transform .14s}
+.btn::after{content:"";position:absolute;inset:3px;border:1.5px dashed currentColor;border-radius:inherit;opacity:.5;pointer-events:none}
 .btn:hover{transform:translateY(-2px)}
-.btn.outline{background:var(--white);color:var(--plum)}
-.btn.sm{padding:8px 14px;font-size:14px}
-header.hero{background:var(--gold);padding:clamp(42px,6vw,76px) 0 48px;border-bottom:4px solid var(--plum)}
-.badge{display:inline-block;background:var(--pink);color:var(--plum);font-weight:800;font-size:13px;letter-spacing:.03em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:2px solid var(--plum);margin-bottom:16px}
-.hero p.lead{font-size:clamp(17px,2.2vw,20px);max-width:62ch;margin:14px 0 0;font-weight:600}
-section{padding:clamp(40px,5.5vw,64px) 0}
-section.alt{background:var(--soft);border-block:3px solid var(--plum)}
-.card{background:var(--white);border:var(--border);border-radius:20px;padding:clamp(18px,3vw,28px);box-shadow:6px 6px 0 var(--plum)}
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.fact-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
-.fact-list li{padding:8px 12px;background:var(--soft);border:2px solid var(--plum);border-radius:10px;font-weight:600}
-.fact-list li.oos{background:#ffe8e5;border-color:var(--red)}
-.pill{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:4px 10px;border-radius:999px;border:2px solid var(--plum);background:var(--sky);margin-bottom:10px}
-.pill.pink{background:var(--pink)}
-.pill.gold{background:var(--gold)}
-.pill.red{background:#ffe8e5;border-color:var(--red);color:#9f1b0d}
-pre.draft{background:#fcf9f2;border:2px dashed var(--plum);border-radius:12px;padding:14px;white-space:pre-wrap;font-family:"Hanken Grotesk",sans-serif;font-size:15px;margin:0}
-table{width:100%;border-collapse:collapse;background:var(--white);border:var(--border);border-radius:14px;overflow:hidden}
-th,td{padding:12px 14px;text-align:left;border-bottom:2px solid rgba(58,15,63,.16);font-size:15px}
-th{background:var(--plum);color:#fff;font-weight:800}
-tr:last-child td{border-bottom:none}
-.total-row td{font-weight:800;background:var(--soft);border-top:3px solid var(--plum)}
-.note{font-size:14px;opacity:.85;margin-top:12px}
-footer{background:var(--gold);border-top:4px solid var(--plum);padding:clamp(44px,6vw,72px) 0 36px;text-align:left}
-.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn:focus-visible,.mark:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn.outline{background:transparent;color:var(--plum)}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:14.5px;white-space:nowrap}
+footer .btn{background:var(--gold);border-color:var(--gold);color:var(--deep)}footer .btn.outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+
+/* sewn labels */
+.badge,.pill{position:relative;z-index:0;display:inline-flex;align-items:center;font-weight:800;color:var(--deep)}
+.badge::before,.pill::before{content:"";position:absolute;inset:0;z-index:-1;border:0 solid transparent;border-image:url(/assets/bill/label-pink.webp) 0 13% fill/0 26px stretch}
+.badge{font-size:15.5px;line-height:1.25;padding:17px 34px 20px;margin:0 0 14px -8px;transform:rotate(-1.2deg)}
+.pill{font-size:15.5px;line-height:1.25;padding:14px 30px 17px;min-height:50px;}
+.pill::before{border-image-source:url(/assets/bill/label-sky.webp)}
+.pill.pink::before{border-image-source:url(/assets/bill/label-pink.webp)}.pill.gold::before{border-image-source:url(/assets/bill/label-marigold.webp)}
+
+/* hero: the packet on the counter */
+header.hero{background:#ffc21a url(/assets/box/wall-gold.webp) 0 0/420px;padding:46px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.12fr 1fr;gap:20px 28px;align-items:end}
+.hero-txt{padding-bottom:52px}
+.hero p.lead{font-size:clamp(18px,2vw,20.5px);font-weight:600;margin:0}
+.hero-txt{min-width:0}
+.hero-art{position:relative;margin:0 -60px -44px -20px;z-index:2}.hero-art img{width:100%}.hero-art .bell{position:absolute;inset:0}
+.shelf{height:52px;background:linear-gradient(#ffe9b4,#f6d489 60%,#fff3cf 62%,#d8a23a 66%,#a9700c);box-shadow:0 12px 16px -4px rgba(60,20,60,.4);position:relative;z-index:1}
+
+/* 1: the listing on its price tag */
+.s-list{overflow-x:clip;background:#f4ead5 url(/assets/bill/canvas.webp) 0 0/112px;padding-bottom:84px}
+.s-list .wrap{display:grid;grid-template-columns:1fr minmax(0,500px);gap:0 56px;align-items:center}
+.tag{position:relative;z-index:0;container-type:inline-size;margin:20px 34px 0 14px}
+.tag::before{content:"";position:absolute;z-index:-1;inset:-25cqw -13cqw -15cqw -7cqw;border:1px solid transparent;border-image:url(/assets/box/tag-marigold.webp) 26.19% 0 16.67% 0 fill/55cqw 0 35cqw 0 stretch;pointer-events:none}
+.tag-in{padding:27cqw 9cqw 11cqw}
+.tag .pill{margin:0 0 14px -10px}
+.fact-list{list-style:none;padding:0;margin:6px 0 0}
+.fact-list li{padding:11px 0;font-weight:600;font-size:17px;line-height:1.45;border-top:2px dashed rgba(58,15,63,.34)}
+.fact-list li.oos strong{color:#a31206}
+
+/* 2: six sheets pinned to the wall */
+.s-pack{background:#8fd6ff url(/assets/end/wall-sky.webp) 0 0/420px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:34px 30px;margin-top:40px}
+.sheet{position:relative;background:var(--paper) 0 0/320px,#fffaf0;padding:34px 28px 28px;box-shadow:0 1px 1px rgba(20,40,80,.3),7px 11px 14px rgba(20,50,90,.34)}
+.sheet:nth-child(3n+1){transform:rotate(-.6deg)}.sheet:nth-child(3n+2){transform:rotate(.5deg)}
+.sheet::before,.stub::before{content:"";position:absolute;z-index:1;left:50%;top:9px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3a6 0 9%,#ee4a35 34%,#b51c0c 78%,#8d1206);box-shadow:4px 7px 4px rgba(20,30,60,.36)}
+.sheet .pill{margin:0 0 8px -14px}
+pre.draft{white-space:pre-wrap;overflow-wrap:anywhere;font:500 17px/1.55 Hanken,sans-serif;margin:0;color:var(--deep)}
+.sheet.wide{margin-top:36px;transform:none}
+.note{font-size:15.5px;font-weight:600;margin:16px 0 0}
+.sheet .note{border-top:2px dashed rgba(58,15,63,.3);padding-top:14px}
+
+/* 3: two tickets */
+.s-ok{background:#de3a26 url(/assets/end/wall-red.webp) 0 0/420px}
+.s-ok h2{color:#fff8e6;text-shadow:0 2px 3px rgba(90,8,0,.45)}
+.stub{position:relative;filter:drop-shadow(0 1.5px 0 #cdb98f) drop-shadow(5px 9px 8px rgba(90,8,0,.42))}
+.stub:first-child{transform:rotate(-.5deg)}.stub:last-child{transform:rotate(.5deg)}
+.stub-in{height:100%;padding:40px 30px 28px;background:var(--paper) 0 0/320px,#fff6e2;-webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 96%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 50%,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 96%,#000) right/51% 100% no-repeat}
+.stub .pill{margin:0 0 12px -14px}.stub p{margin:0;font-size:17.5px}
+code{font:700 .94em/1.3 ui-monospace,Menlo,Consolas,monospace;background:rgba(58,15,63,.1);padding:1px 5px;border-radius:3px}
+
+/* 4: the bill, on receipt paper */
+.s-bill{background:#ff96ba url(/assets/bill/wall.webp) 0 0/420px;overflow:hidden}
+.roll{position:relative;max-width:900px;margin:36px auto 0;filter:drop-shadow(8px 14px 13px rgba(110,10,60,.4))}
+.roll-in{background:var(--paper) 0 0/320px,#fffdf8;padding:26px clamp(18px,4vw,46px) 34px;-webkit-mask:conic-gradient(from -45deg at 50% 100%,#0000 90deg,#000 0) 50% 100%/18px 100% repeat-x;mask:conic-gradient(from 135deg at 50% 0,#0000,#0000) 0 0/0 0,linear-gradient(#000 0 0) 0 0/100% calc(100% - 9px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 0 100%/18px 9px repeat-x}
+table{width:100%;border-collapse:collapse}
+th,td{padding:15px 12px 15px 0;text-align:left;vertical-align:top;font-size:17px;line-height:1.4;border-bottom:1.5px dashed rgba(58,15,63,.32)}
+th{font-weight:800;font-size:15.5px;color:#4b3350}
+td:first-child{font-weight:800}
+tbody tr:not(.total-row) td:nth-child(2){color:#4b3350}
+.total-row td{border-bottom:0;border-top:3px solid var(--plum);font:400 21px/1.25 Bagel,sans-serif;color:var(--plum);padding-top:18px}
+.total-row strong{font-weight:400;color:#b51c0c}
+.s-bill .note{max-width:900px;margin:30px auto 0;font-size:16.5px}
+
+footer{background:#43144a url(/assets/end/wall-plum.webp) 0 0/420px;color:#fff;padding:0 0 40px;overflow:hidden}
+.rod{height:min(338px,46vw);background:url(/assets/end/bare.webp) center 0/auto 100% repeat-x;margin-bottom:-6px}
+footer .wrap{text-align:center}
+footer h2{color:var(--gold);max-width:16em;margin-inline:auto}
+footer .ask{max-width:36em;font-size:18.5px;font-weight:600;margin:0 auto}
+.acts{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:28px 0 34px}
+@media (max-width:820px){
+ .hero .wrap,.s-list .wrap,.grid-2{grid-template-columns:minmax(0,1fr)}
+ .hero-txt{padding-bottom:0}.hero-art{margin:6px -24px -33px;max-width:600px}
+ .tag{margin:92px 34px 24px 10px;max-width:440px}.s-list{padding-bottom:70px}
+ .grid-2{gap:30px;margin-top:32px}.sheet,.stub-in{padding-inline:22px}
+}
+@media (max-width:620px){
+ .nav-bar .btn.sm{white-space:normal;line-height:1.15;font-size:13.5px;padding-inline:14px;text-align:center;max-width:146px}
+ .mark{font-size:19px;gap:8px}.mark svg{width:30px}
+ .badge{font-size:14.5px;padding-inline:26px}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ table,tbody,tr{display:block}
+ tr{display:grid;grid-template-columns:1fr 1.25fr;gap:2px 14px;padding:15px 0;border-bottom:1.5px dashed rgba(58,15,63,.32)}
+ td{display:block;border:0;padding:0;font-size:16.5px}
+ td:first-child{grid-column:1/3;font-size:18px;margin-bottom:4px}
+ td:nth-child(n+2)::before{display:block;font:800 14px/1.4 Hanken,sans-serif;color:#4b3350}
+ td:nth-child(2)::before{content:"Typical Paid Stack"}td:nth-child(3)::before{content:"Loud Hanger Setup"}
+ .total-row{border-top:3px solid var(--plum);border-bottom:0}.total-row td{border:0;padding:0;font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media (forced-colors:active){.sheet,.stub-in,.roll-in{border:1px solid}}
 </style>
 </head>
 <body>
@@ -73,19 +146,24 @@ footer{background:var(--gold);border-top:4px solid var(--plum);padding:clamp(44p
 </div>
 
 <header class="hero">
- <div class="wrap">
+ <div class="wrap"><div class="hero-txt">
   <span class="badge">Practice Shop Sample · Not a Client Case Study</span>
   <h1>See exactly what lands in your inbox every week.</h1>
   <p class="lead">One verified product listing goes in. Five platform-ready drafts, alt text, hashtags, and a short vertical video prompt come out. Built on the exact $0/mo free-tier stack I use for my own Fourthwall shop.</p>
  </div>
+  <div class="hero-art" aria-hidden="true"><img src="/assets/end/desk-rest.webp" width="1170" height="504" alt="" decoding="async"><img class="bell" src="/assets/end/desk-bell.webp" width="1170" height="504" alt="" decoding="async"></div>
+ </div>
+ <div class="shelf"></div>
 </header>
 
 <main>
-<section>
+<section class="s-list">
  <div class="wrap">
+  <div>
   <h2>1. Source product listing (verified facts only)</h2>
   <p>Before AI writes a single word, we pull your live store feed (Fourthwall RSS or Shopify JSON) so captions only use in-stock options and real listing facts. No guessing.</p>
-  <div class="card">
+  </div>
+  <div class="tag"><div class="tag-in">
    <span class="pill gold">Practice Listing</span>
    <h3>Midnight Express Heavyweight Tee</h3>
    <ul class="fact-list">
@@ -95,16 +173,16 @@ footer{background:var(--gold);border-top:4px solid var(--plum);padding:clamp(44p
     <li><strong>In-stock sizes:</strong> S, M, L, XL, 2XL</li>
     <li class="oos"><strong>Size 3XL — Out of stock:</strong> Automatically stripped from the prompt so AI never advertises a missing size.</li>
    </ul>
-  </div>
+  </div></div>
  </div>
 </section>
 
-<section class="alt">
+<section class="s-pack">
  <div class="wrap">
   <h2>2. Your Monday 5-platform draft packet</h2>
   <p>This is what lands in your own Google Drive folder for review every week. Plain text, zero fluff, copy-paste ready.</p>
   <div class="grid-2">
-   <div class="card">
+   <div class="sheet">
     <span class="pill pink">Instagram Caption</span>
     <pre class="draft">Some shirts stay folded in the drawer. This one gets grabbed first.
 
@@ -112,34 +190,34 @@ The Midnight Express Heavyweight Tee ($29.99) comes in Black, Cream, and Slate, 
 
 Which color are you grabbing? Link in bio.</pre>
    </div>
-   <div class="card">
+   <div class="sheet">
     <span class="pill">TikTok Caption</span>
     <pre class="draft">POV: you found the one tee you actually reach for every morning.
 Midnight Express Heavyweight Tee — Black, Cream, or Slate (S to 2XL). Link in bio.</pre>
    </div>
-   <div class="card">
+   <div class="sheet">
     <span class="pill gold">Pinterest Title &amp; Description</span>
     <pre class="draft">Title: Midnight Express Heavyweight Tee — Black, Cream &amp; Slate
 Description: Heavyweight cotton graphic tee priced at $29.99. In-stock sizes S through 2XL. Tap through to check colors and sizing.</pre>
    </div>
-   <div class="card">
+   <div class="sheet">
     <span class="pill">YouTube Shorts Title &amp; Description</span>
     <pre class="draft">Title: Heavyweight Cotton Tee Check: Midnight Express
 Description: Quick look at the Midnight Express Heavyweight Tee ($29.99). Available in Black, Cream, and Slate, sizes S to 2XL. Full listing link is on our channel page.</pre>
    </div>
-   <div class="card">
+   <div class="sheet">
     <span class="pill pink">Bluesky / X Post</span>
     <pre class="draft">New favorite rotation tee: Midnight Express Heavyweight Tee ($29.99).
 Heavyweight cotton in Black, Cream, and Slate. Sizes S to 2XL in stock now. Which color wins?</pre>
    </div>
-   <div class="card">
+   <div class="sheet">
     <span class="pill gold">Hashtags &amp; Alt Text</span>
     <pre class="draft">Hashtags: #GraphicTee #HeavyweightCotton #IndieBrand #CreatorMerch #SmallShop #EverydayTee #StreetwearBasics #ShopSmall
 
 Alt text: Midnight Express Heavyweight Tee laid flat showing its crisp front print.</pre>
    </div>
   </div>
-  <div class="card" style="margin-top:20px">
+  <div class="sheet wide">
    <span class="pill">8-Second 9:16 Vertical Video Prompt</span>
    <pre class="draft">Vertical 9:16 product clip, 7 seconds, starting directly from the Midnight Express Heavyweight Tee flat-lay photo. Gentle handheld camera push-in toward the chest print, soft natural window light moving slightly across the heavyweight cotton texture. Keep the shirt shape, color, and print 100% identical to the source image. No people, no hands, no on-screen text, no added logos, no discount claims.</pre>
    <p class="note">Reminder: whenever you publish AI voice or AI video, turn on the platform's built-in AI content label.</p>
@@ -147,29 +225,29 @@ Alt text: Midnight Express Heavyweight Tee laid flat showing its crisp front pri
  </div>
 </section>
 
-<section>
+<section class="s-ok">
  <div class="wrap">
   <h2>3. How approval works ("Nothing posts without you")</h2>
   <div class="grid-2">
-   <div class="card">
+   <div class="stub"><div class="stub-in">
     <span class="pill gold">Starter ($349) &amp; Shop Launch ($595 first 3, then $749)</span>
     <h3>Manual review, zero auto-posting</h3>
     <p>Every week, verified in-stock product packets land in your Google Drive. You read, tweak anything you like, and post only what you choose. Nothing publishes automatically.</p>
-   </div>
-   <div class="card">
+   </div></div>
+   <div class="stub"><div class="stub-in">
     <span class="pill pink">The Full System (Custom quote)</span>
     <h3>Approved-only daily queue</h3>
     <p>Posts live inside a private GitHub repo you own (<code>queue.json</code>). A free GitHub Actions runner checks the schedule daily and posts <strong>only rows you already approved</strong> across your connected channels, even when your PC is off.</p>
-   </div>
+   </div></div>
   </div>
  </div>
 </section>
 
-<section class="alt">
+<section class="s-bill">
  <div class="wrap">
   <h2>4. Monthly tool bill teardown ($0/mo stack)</h2>
   <p>Why rent five subscriptions when free tiers already handle a small shop?</p>
-  <table>
+  <div class="roll"><div class="roll-in"><table>
    <thead>
     <tr>
      <th>Job</th>
@@ -204,16 +282,17 @@ Alt text: Midnight Express Heavyweight Tee laid flat showing its crisp front pri
      <td><strong>$0/mo in tool bills</strong>*</td>
     </tr>
    </tbody>
-  </table>
+  </table></div></div>
   <p class="note">*You only cover your own AI subscription (~$20/mo for Claude or Google Antigravity) plus an optional custom domain. Free-tier limits as of December 2026; third parties can change pricing.</p>
  </div>
 </section>
 </main>
 
 <footer>
+ <div class="rod" aria-hidden="true"></div>
  <div class="wrap">
   <h2>Want a free sample draft using your real shop?</h2>
-  <p style="max-width:58ch;font-size:18px;font-weight:600;margin:0">Send me your store link through the 2-minute form or email me directly. No card, no pushy call, and nothing is ever posted without your yes.</p>
+  <p class="ask">Send me your store link through the 2-minute form or email me directly. No card, no pushy call, and nothing is ever posted without your yes.</p>
   <div class="acts">
    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSceKuU1m_oNP030EcJLfBuueNFHYHQvjYsvNN2gL9vtBBtI1Q/viewform" target="_blank" rel="noopener noreferrer">Start the 2-minute shop form</a>
    <a class="btn outline" href="mailto:loudhanger@gmail.com?subject=Sample%20draft%20request&amp;body=Hi%20Devin%2C%0A%0AHere%E2%80%99s%20my%20shop%3A%20">Email Devin</a>

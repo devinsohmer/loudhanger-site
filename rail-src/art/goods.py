@@ -1,7 +1,7 @@
 src=open('/tmp/art/bill.py').read();exec(src[:src.index("# the light comes from")])
 from mathutils import Vector,Matrix
 import os
-S.view_settings.exposure=.45 if what[:3]=='tag' or what[:3]=='car' else .20;parts=what.split('-');kind=parts[0]
+S.view_settings.exposure=dict(tag=.45,car=.45,sig=.5,bar=.55,des=-.12).get(what[:3],.20);parts=what.split('-');kind=parts[0]
 def tex(n,path,r=.8,sheen=0):
     def b(t,p):
         i=t.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(path);t.links.new(i.outputs[0],p.inputs['Base Color'])
@@ -131,4 +131,50 @@ elif kind=='tag':
             if i%2==0 and .2<t<4.4:
                 p2=L[j].lerp(L[min(j+1,len(L)-1)],min(1,t-j+.10));tube([tuple(p),tuple((p+p2)/2),tuple(p2)],.0092,red)
     cam(1.20,2.10,.03,-.80,1100)
+elif kind=='sign':
+    wall(.10);sun(1.75,.12,(math.radians(50),0,math.radians(-36)));light((-1.6,-2.2,1.4),1.0,9)
+    bx((0,0,-.62),(1.70,.05,.60),cream,.05);bx((0,-.02,-.62),(1.60,.05,.50),mari,.04)
+    for sx in(-1,1):
+        n=11
+        for i in range(n):
+            t=(i+.5)/n;x=sx*(.62*t+.012);z=-.02-.29*t
+            bpy.ops.mesh.primitive_torus_add(location=(x,-.03,z),rotation=(math.pi/2 if i%2 else math.radians(20),math.atan2(.29,.62)*sx,0),major_radius=.030,minor_radius=.0075);o=bpy.context.object;o.scale=(1.35,1,1);o.data.materials.append(brass);bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=.026,location=(sx*.645,-.05,-.375),segments=32,ring_count=16);bpy.context.object.data.materials.append(brass);bpy.ops.object.shade_smooth()
+    bpy.ops.mesh.primitive_cylinder_add(radius=.036,depth=.17,location=(0,-.02,0),rotation=(math.pi/2,0,0),vertices=64);o=bpy.context.object;o.data.materials.append(brass);m=o.modifiers.new('b','BEVEL');m.width=.012;m.segments=5;bpy.ops.object.shade_smooth()
+    cam(1.95,1.15,.03,-.48,1300)
+elif kind=='desk':
+    fl=floor();lights();pre=set(S.objects)
+    cards((-.72,.0,-.12),.95,tilt=math.radians(-12))
+    e=Matrix.Translation((.05,.18,.27))@Matrix.Rotation(math.radians(-6),4,'Y')@Matrix.Rotation(math.radians(-14),4,'X')
+    o=bx((0,0,0),(.78,.018,.52),cream,.006);o.matrix_world=e@o.matrix_world
+    o=tube([(-.385,-.011,.255),(0,-.013,-.01),(.385,-.011,.255)],.004,mat('ed',(.62,.54,.42),.8));o.matrix_world=e
+    bpy.ops.mesh.primitive_cylinder_add(radius=.055,depth=.018,location=(0,0,0),vertices=48);o=bpy.context.object;o.data.materials.append(red);m=o.modifiers.new('b','BEVEL');m.width=.006;m.segments=3;o.matrix_world=e@Matrix.Translation((0,-.018,0))@Matrix.Rotation(math.pi/2,4,'X')
+    rest=set(S.objects)-pre
+    b0=set(S.objects)
+    bpy.ops.mesh.primitive_cylinder_add(radius=.27,depth=.05,location=(.72,-.12,.025),vertices=96);o=bpy.context.object;o.data.materials.append(plum);m=o.modifiers.new('b','BEVEL');m.width=.014;m.segments=4
+    v=[];f=[];N=72;prof=[(.235,.075),(.228,.10),(.205,.165),(.165,.222),(.105,.262),(.04,.278),(0,.280)]
+    from mathutils.geometry import interpolate_bezier
+    pr=[]
+    for t in np.linspace(0,math.pi/2,24):pr.append((.232*math.cos(t),.085+.195*math.sin(t)))
+    pr=[(.245,.070),(.243,.078)]+pr
+    for r_,z in pr:
+        for k in range(N):v.append((.72+r_*math.cos(2*math.pi*k/N),-.12+r_*math.sin(2*math.pi*k/N),z))
+    for j in range(len(pr)-1):
+        for k in range(N):f.append((j*N+k,j*N+(k+1)%N,(j+1)*N+(k+1)%N,(j+1)*N+k))
+    mesh('bell',v,f,brass)
+    bpy.ops.mesh.primitive_cylinder_add(radius=.018,depth=.06,location=(.72,-.12,.30));bpy.context.object.data.materials.append(brass)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.042,location=(.72,-.12,.335),segments=40,ring_count=20);o=bpy.context.object;o.scale=(1,1,.62);o.data.materials.append(red);bpy.ops.object.shade_smooth()
+    bell=set(S.objects)-b0
+    if parts[1]=='rest':
+        for o in bell:o.visible_camera=False
+    else:
+        for o in rest|{fl}:o.visible_camera=False
+    pcam((.2,-5.0,1.35),(0,0,.28),70,1300,560)
+elif kind=='bare':
+    W1=wall(.16);sun(1.75,.12,(math.radians(50),0,math.radians(-36)));light((-1.6,-2.2,1.4),1.0,9)
+    tube([(-3,0,-.016),(-1,0,-.016),(1,0,-.016),(3,0,-.016)],.016,brass)
+    garment('tee',(0,0,0),1.0)
+    for o in list(S.objects):
+        if o.name.split('.')[0]=='cloth':bpy.data.objects.remove(o)
+    cam(1.0,.52,0,-.13,1300)
 S.render.filepath=f'/tmp/art/r-{what}.png';bpy.ops.render.render(write_still=True)

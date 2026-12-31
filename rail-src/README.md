@@ -20,3 +20,7 @@ Not published (see `.assetsignore`). The site loads the built files in `assets/r
 ## Pricing and Full System art (`assets/box`)
 - `art/goods.py thumb-tee|...` then `art/cardart.py` make the five draft cards. `art/goods.py cards|shop|box-back|box-goods|box-front|tag-sky|tag-marigold` render the rest, using the same garments as the rail.
 - `art/post3.py` turns the renders into the files in `assets/box`.
+
+## Questions, contact, demo and 404 art (`assets/end`, `assets/fonts`)
+- `art/goods.py sign|desk-rest|desk-bell|bare` render the shop sign, the counter things, the bell on its own layer, and the empty hanger. `art/post4.py` turns them into the files in `assets/end`.
+- `assets/fonts` holds the same two fonts that are inside `index.html`, for the demo and 404 pages.
