@@ -550,52 +550,87 @@ section{padding:72px 0}
 .js .watch-sec:not(.near) .drape,.js .watch-sec:not(.near){background-image:none}
 .time-note{margin-top:14px;font-weight:800;color:var(--plum);font-size:15px}
 
-/* Section 5: Pricing (Melius-inspired featured highlight) */
-.price{background:#fff;border-top:2px solid var(--line)}
-.matcher{background:var(--sky-soft);border:2.5px solid var(--plum);border-radius:var(--r);padding:22px 24px;margin-bottom:28px}
-.matcher-head{font-weight:800;font-size:15.5px;color:var(--plum);margin-bottom:12px}
-.matcher-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}
+/* Piece 3a: pricing, two big price tags on pegs */
+.price{padding:64px 0 70px;background:#fbefd9 url(assets/box/wall.webp) 0 0/420px;color:var(--plum-deep);overflow:hidden}
+.price .sec-kicker,.more .sec-kicker{font-size:14px}
+.price h2,.more h2{font-size:clamp(32px,4.2vw,52px)}
+.price .two-tone span{color:#4b3350}
+.matcher{position:relative;padding:34px 34px 28px;margin-bottom:26px;transform:rotate(-.35deg);background:linear-gradient(100deg,rgba(255,255,255,.55),transparent 55%,rgba(160,120,60,.13)),url(assets/rail/paper.webp) 0 0/320px,#fffaf0;box-shadow:9px 13px 16px rgba(90,40,10,.28),2px 3px 3px rgba(90,40,10,.25)}
+.matcher::before{content:"";position:absolute;left:50%;top:-9px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffd9d0 0 9%,#f0543f 24%,#c72a19 62%,#8d1509);box-shadow:7px 9px 5px rgba(60,20,0,.34)}
+.matcher-head{font:400 25px/1.15 Bagel,sans-serif;color:var(--plum);margin-bottom:14px}
+.matcher-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 44px;margin-bottom:18px}
 .matcher fieldset{border:0}
-.matcher legend{font-size:13.5px;font-weight:800;color:var(--plum);margin-bottom:8px}
-.m-opts{display:flex;flex-wrap:wrap;gap:8px}
-.m-btn{border:2px solid var(--plum);background:#fff;color:var(--plum);border-radius:999px;padding:8px 14px;font-family:Hanken,sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all .14s}
-.m-btn:hover{background:var(--sky-soft);color:var(--plum)}
-.m-btn:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
-.m-btn[aria-pressed="true"]{background:var(--plum);color:#fff}
-.m-btn[aria-pressed="true"]:hover{background:var(--plum-soft);color:#fff}
-.matcher-out{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:2px solid var(--plum);border-radius:14px;padding:14px 16px}
-.matcher-out strong{display:block;color:var(--plum);font-size:16px}
-.matcher-out span{font-size:14px;color:var(--muted)}
+.matcher legend{font-size:17px;font-weight:800;color:var(--plum);margin-bottom:4px}
+.m-opts{display:block}
+.m-btn{position:relative;display:flex;align-items:center;gap:13px;width:100%;min-height:50px;padding:6px 0;border:0;border-bottom:1.5px dashed rgba(58,15,63,.32);background:none;font:600 17px/1.25 Hanken,sans-serif;color:var(--plum-deep);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.m-btn .pill-box{flex:none;width:21px;height:21px;border:2px solid var(--plum);border-radius:50%}
+.m-btn[aria-pressed="true"]{font-weight:800}
+.m-btn[aria-pressed="false"] .pen-tick{clip-path:inset(-6px 100% -6px -6px)}
+.m-btn:focus-visible{outline:3px solid var(--plum);outline-offset:2px;border-radius:4px}
+.matcher-out{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap}
+.matcher-out>div{flex:1 1 380px}
+.matcher-out strong{display:block;font:400 22px/1.2 Bagel,sans-serif;color:#c42414}
+.matcher-out span{font-size:16px;line-height:1.45;color:var(--ink)}
+.matcher-out .btn{min-height:48px}
+.tags{display:grid;grid-template-columns:1fr 1fr;gap:26px 60px;margin:0 0 30px;padding:150px 26px 0 6px;align-items:start}
+.tag{position:relative;container-type:inline-size;display:flex;flex-direction:column;padding:100px 38px 34px;transform-origin:50% -80px;scroll-margin-top:170px}
+.tag::before{content:"";position:absolute;z-index:-1;inset:-25cqw -13cqw -15cqw -7cqw;border:1px solid transparent;border-image:url(assets/box/tag-sky.webp) 26.19% 0 16.67% 0 fill/55cqw 0 35cqw 0 stretch;pointer-events:none}
+.tag.featured::before{border-image-source:url(assets/box/tag-marigold.webp)}
+.tags{isolation:isolate}
+.tag-art{display:block;position:absolute;top:84px;right:14px;width:52%;height:auto}
+.tag h3{font-size:clamp(34px,3.4vw,42px);color:var(--plum);max-width:48%}
+.tag .tag-sub{text-align:left;font-size:17px;font-weight:700;line-height:1.35;color:var(--plum-deep);margin:6px 0 0;max-width:46%}
+.tag .cost{font:400 clamp(58px,6vw,78px)/1 Bagel,sans-serif;color:var(--plum);margin:18px 0 4px}
+.tag-term{font-size:17px;font-weight:700;color:var(--plum-deep);margin-bottom:20px;min-height:0}
+.tag ul{list-style:none;display:block;margin:0 0 26px;border-top:2px dashed rgba(58,15,63,.4);flex:1}
+.tag li{position:relative;padding:10px 0 10px 36px;font-size:17px;font-weight:600;line-height:1.4;color:var(--plum-deep);border-bottom:1.5px dashed rgba(58,15,63,.26)}
+.tag li::before,.feat-grid li::before{content:"";position:absolute;left:0;top:7px;width:26px;height:26px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M4 15c3 2 5 5 7 10C15 14 20 7 28 2' fill='none' stroke='%23c42414' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.tag-acts{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
+.tag-acts .btn{min-height:52px;font-size:17px}
+.tag.featured .btn{background:var(--plum);color:#fff;border-color:var(--plum)}
+.tag-acts .plain{font-weight:800;color:var(--plum);text-underline-offset:4px;padding:11px 0}
+.match-pill{position:absolute;z-index:3;left:-34px;top:2px;display:grid;place-items:center;width:98px;height:98px;padding:10px;border-radius:50%;text-align:center;font:400 17px/1.05 Bagel,sans-serif;color:#fff;background:radial-gradient(circle at 34% 26%,#f3634e,#d5281a 58%,#b31c10);box-shadow:3px 5px 6px rgba(70,20,0,.4),inset 0 0 0 4px #d5281a,inset 0 0 0 5.5px rgba(255,255,255,.75);transform:rotate(-12deg);opacity:0;visibility:hidden}
+.tag.matched .match-pill{opacity:1;visibility:visible;animation:stick .34s cubic-bezier(.4,0,.6,1)}
+@keyframes stick{from{opacity:0;transform:rotate(6deg) scale(1.8)}to{opacity:1;transform:rotate(-12deg)}}
+.tag-badge{align-self:flex-start;order:0;margin:14px 0 0;background:var(--pink);color:var(--plum-deep);padding:8px 14px;font-size:16px;font-weight:800;transform:rotate(-1.6deg);box-shadow:2px 3px 3px rgba(90,40,0,.38);border-radius:3px}
+.tag .tag-badge{order:1}.tag .tag-art{order:0}.tag h3{order:0}.tag .tag-sub{order:0}.tag .cost{order:2}.tag .tag-term{order:3}.tag ul{order:4}.tag .tag-acts{order:5}
+.extra{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:0;margin-top:92px;border-top:3px dashed var(--red)}
+.extra>div{padding:24px 28px 6px 0}
+.extra>div+div{padding-left:28px;border-left:3px dashed var(--red)}
+.extra h3{font-size:25px;color:var(--plum);margin-bottom:8px}
+.extra p{font-size:16px;line-height:1.5;color:var(--ink);margin-bottom:10px}
 
-.tags{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:26px;align-items:stretch}
-.tag{position:relative;background:var(--cream);border:2.5px solid var(--plum);border-radius:26px;padding:30px 28px;display:flex;flex-direction:column;transition:transform .16s ease,box-shadow .16s ease}
-.tag.featured{background:#fff;border:3px solid var(--plum);box-shadow:0 0 0 5px var(--marigold),0 16px 40px rgba(58,15,63,.16)}
-.tag.matched:not(.featured){box-shadow:0 0 0 4px var(--sky),0 10px 0 var(--plum)}
-.tag-badge{position:absolute;top:-14px;right:22px;background:var(--pink);color:var(--plum-deep);border:2px solid var(--plum);border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:800;box-shadow:0 3px 0 var(--plum)}
-.match-pill{display:none;align-self:flex-start;background:var(--sky);color:var(--plum-deep);border:1.5px solid var(--plum);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;margin-bottom:10px}
-.tag.matched .match-pill{display:inline-flex}
-.tag h3{font-size:32px;color:var(--plum)}
-.tag-sub{font-weight:700;color:var(--muted);margin-top:4px}
-.cost{font-size:clamp(44px,5vw,56px);color:var(--plum);margin:14px 0 2px}
-.tag-term{font-size:14.5px;font-weight:700;color:var(--muted);margin-bottom:18px}
-.tag ul{list-style:none;display:grid;gap:9px;margin-bottom:24px;flex:1}
-.tag li{padding-left:26px;position:relative;font-size:15.5px;color:var(--ink)}
-.tag li::before{content:"✓";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--marigold);color:var(--plum-deep);font-size:11px;font-weight:900;display:grid;place-items:center}
-.tag-acts{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-.tag-acts .plain{font-weight:700;color:var(--plum);text-underline-offset:4px}
-
-.extra{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px}
-.extra > div{background:var(--cream);border:2px solid var(--line);border-radius:18px;padding:20px}
-.extra h3{font-size:20px;color:var(--plum);margin-bottom:8px}
-.extra p{font-size:14.5px;color:var(--muted);margin-bottom:8px}
-.extra p:last-child{margin-bottom:0}
-
-/* Section 6: Full System Bento */
-.more{background:var(--marigold-soft);border-top:2.5px solid var(--plum);border-bottom:2.5px solid var(--plum)}
-.feat-grid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 18px}
-.feat-grid li{background:#fff;border:2px solid var(--plum);border-radius:18px;padding:18px;box-shadow:0 5px 0 rgba(58,15,63,.12)}
-.feat-grid strong{display:block;color:var(--plum);font-size:15.5px;margin-bottom:5px}
-.feat-grid span{font-size:13.5px;color:var(--muted);line-height:1.4}
+/* Piece 3b: the whole brand in a box */
+.more{padding:60px 0 64px;background:#ffd45e url(assets/box/wall-gold.webp) 0 0/420px;color:var(--plum-deep);overflow:hidden}
+.box-top{display:grid;grid-template-columns:1fr 1.12fr;gap:10px 30px;align-items:center}
+.more .sec-head{margin:0}
+.more .lead{font-size:19px;line-height:1.55}
+.crate{position:relative;aspect-ratio:1300/1120;margin:-46px -60px -40px 0}
+.crate img{position:absolute;inset:0;width:100%;height:100%}
+.crate-in{position:absolute;inset:0 0 15%;overflow:hidden}
+.crate-in img{height:117.65%;transition:transform 1.5s cubic-bezier(.25,1.12,.4,1) .15s}
+.crate-in img{transform-origin:47% 50%}.crate.packed .crate-in img{transform:translateY(39%) scale(.84)}
+.feat-grid{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 52px;margin:18px 0 26px;padding:22px 38px 26px;transform:rotate(.25deg);background:linear-gradient(100deg,rgba(255,255,255,.55),transparent 55%,rgba(160,120,60,.13)),url(assets/rail/paper.webp) 0 0/320px,#fffaf0;box-shadow:9px 13px 16px rgba(120,60,0,.32),2px 3px 3px rgba(120,60,0,.28)}
+.feat-grid li{position:relative;padding:15px 0 15px 40px;border-bottom:1.5px dashed rgba(58,15,63,.3)}
+.feat-grid li::before{top:13px}
+.feat-grid li:nth-last-child(-n+2){border-bottom:0}
+.feat-grid strong{display:block;font:400 21px/1.2 Bagel,sans-serif;color:var(--plum);margin-bottom:4px}
+.feat-grid span{font-size:16px;line-height:1.45;color:var(--ink)}
+.more .small{font-size:16px;line-height:1.5;max-width:62em}
+.more .btn{min-height:52px;font-size:17px}
+@media (max-width:1000px){.tags{gap:26px 44px}.tag{padding-inline:26px}.tag-art{position:static;width:100%;max-width:330px;margin:-22px auto 6px}.tag h3,.tag .tag-sub{max-width:none}}
+@media (max-width:760px){
+ .price{padding:48px 0 50px}.matcher{padding:32px 20px 24px}.matcher-grid{grid-template-columns:1fr}.matcher-out .btn{width:100%;justify-content:center;text-align:center}
+ .matcher-out>div{flex-basis:100%}
+ .tags{grid-template-columns:1fr;gap:118px;padding:100px 12px 0 4px}
+ .tag{padding:66px 24px 26px;scroll-margin-top:150px}.tag-art{max-width:270px;margin:-6px auto 4px}
+ .match-pill{left:-6px;top:34px;width:88px;height:88px;font-size:15.5px}
+ .extra{grid-template-columns:1fr;margin-top:62px}.extra>div,.extra>div+div{padding:20px 0 12px;border-left:0}.extra>div+div{border-top:3px dashed var(--red)}
+ .more{padding:46px 0 48px}.box-top{display:block}.crate{margin:-26px -14px -26px}
+ .feat-grid{grid-template-columns:1fr;padding:12px 20px 14px}.feat-grid li:nth-last-child(2){border-bottom:1.5px dashed rgba(58,15,63,.3)}
+}
+@media (prefers-reduced-motion:reduce){.crate-in img{transition:none}.tag.matched .match-pill{animation:none}}
+.js .price:not(.near),.js .more:not(.near){background-image:none}.js .price:not(.near) .tag::before{border-image:none}
 
 /* Section 7: FAQ */
 .faq-sec{background:var(--cream)}
@@ -634,15 +669,15 @@ footer .mail{display:inline-block;font-size:20px;font-weight:800;color:var(--mar
 /* Mobile responsive */
 @media (max-width:960px){
  .hero-grid,.stack-layout,.faq-grid{grid-template-columns:1fr}
- .feat-grid{grid-template-columns:repeat(2,1fr)}
- .extra{grid-template-columns:1fr}
+ .x-gone{grid-template-columns:repeat(2,1fr)}
+ .x-gone{grid-template-columns:1fr}
  .faq-grid h2{position:static}
 }
 @media (max-width:720px){
  .nav-links a:not(.btn){display:none}
  .stack-tiles{grid-template-columns:repeat(2,1fr)}
- .tags,.matcher-grid{grid-template-columns:1fr}
- .feat-grid{grid-template-columns:1fr}
+ .x-gone{grid-template-columns:1fr}
+ .x-gone{grid-template-columns:1fr}
  section{padding:52px 0}
 }
 </style>
@@ -850,16 +885,16 @@ footer .mail{display:inline-block;font-size:20px;font-weight:800;color:var(--mar
   <h2 class="two-tone">Pick where you’re starting from.<span>No mystery retainers. No hidden fees.</span></h2>
  </div>
 
- <div class="matcher reveal" aria-label="Package matcher">
+ <div class="matcher" aria-label="Package matcher">
   <p class="matcher-head">Not sure which fits? Tap two answers:</p>
   <div class="matcher-grid">
    <div><fieldset><legend>1. Where is your shop right now?</legend><div class="m-opts">
-    <button class="m-btn" type="button" data-q="shop" data-v="have" aria-pressed="true">I already have a shop</button>
-    <button class="m-btn" type="button" data-q="shop" data-v="need" aria-pressed="false">I have artwork, need a shop</button>
+    <button class="m-btn" type="button" data-q="shop" data-v="have" aria-pressed="true"><span class="pill-box" aria-hidden="true"></span><span>I already have a shop</span><svg class="pen pen-tick" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15c2 2 4 5 6 9C15 14 20 7 28 2"/></svg></button>
+    <button class="m-btn" type="button" data-q="shop" data-v="need" aria-pressed="false"><span class="pill-box" aria-hidden="true"></span><span>I have artwork, need a shop</span><svg class="pen pen-tick" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15c2 2 4 5 6 9C15 14 20 7 28 2"/></svg></button>
    </div></fieldset></div>
    <div><fieldset><legend>2. How much do you want set up?</legend><div class="m-opts">
-    <button class="m-btn" type="button" data-q="scope" data-v="drafts" aria-pressed="true">Weekly AI drafts I post myself</button>
-    <button class="m-btn" type="button" data-q="scope" data-v="full" aria-pressed="false">Full daily approved queue + site + Discord</button>
+    <button class="m-btn" type="button" data-q="scope" data-v="drafts" aria-pressed="true"><span class="pill-box" aria-hidden="true"></span><span>Weekly AI drafts I post myself</span><svg class="pen pen-tick" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15c2 2 4 5 6 9C15 14 20 7 28 2"/></svg></button>
+    <button class="m-btn" type="button" data-q="scope" data-v="full" aria-pressed="false"><span class="pill-box" aria-hidden="true"></span><span>Full daily approved queue + site + Discord</span><svg class="pen pen-tick" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15c2 2 4 5 6 9C15 14 20 7 28 2"/></svg></button>
    </div></fieldset></div>
   </div>
   <div class="matcher-out" id="matcherOut" aria-live="polite">
@@ -870,6 +905,7 @@ footer .mail{display:inline-block;font-size:20px;font-weight:800;color:var(--mar
 
  <div class="tags">
   <div class="tag matched" id="pkgStarter">
+   <img class="tag-art" src="assets/box/cards.webp" width="935" height="619" alt="" loading="lazy" decoding="async">
    <span class="match-pill">Best fit for you</span>
    <h3>Starter</h3>
    <p class="tag-sub">You already have a shop</p>
@@ -889,6 +925,7 @@ footer .mail{display:inline-block;font-size:20px;font-weight:800;color:var(--mar
   </div>
 
   <div class="tag featured" id="pkgLaunch">
+   <img class="tag-art" src="assets/box/shop.webp" width="935" height="833" alt="" loading="lazy" decoding="async">
    <span class="match-pill">Best fit for you</span>
    <span class="tag-badge">First 3 spots · Save $154</span>
    <h3>Shop Launch</h3>
@@ -923,12 +960,15 @@ footer .mail{display:inline-block;font-size:20px;font-weight:800;color:var(--mar
 
 <!-- The Full System -->
 <section class="more" id="more"><div class="wrap">
+ <div class="box-top">
  <div class="sec-head">
   <span class="sec-kicker" style="background:var(--plum);color:#fff">Custom Quote</span>
   <h2>The Full System</h2>
   <p class="lead" style="color:var(--plum-deep)">Want the whole brand-in-a-box built for you—just like the system I run for my own Fourthwall shop? Free-tier tools inside your own accounts, private GitHub repo, and chosen AI workspace (<strong>Claude</strong> or <strong>Google Antigravity</strong>).</p>
  </div>
- <ul class="feat-grid reveal">
+ <div class="crate" id="crate" aria-hidden="true"><img src="assets/box/box-back.webp" width="1105" height="952" alt="" loading="lazy" decoding="async"><div class="crate-in"><img src="assets/box/box-goods.webp" width="1105" height="952" alt="" loading="lazy" decoding="async"></div><img src="assets/box/box-front.webp" width="1105" height="952" alt="" loading="lazy" decoding="async"></div>
+ </div>
+ <ul class="feat-grid">
   <li><strong>Fourthwall Store ($0/mo)</strong><span>Theme, collections, pages, SEO copy, fulfillment, and email capture.</span></li>
   <li><strong>GitHub Pages Website ($0/mo)</strong><span>Fast free site hosted with your custom domain and HTTPS.</span></li>
   <li><strong>7-Channel Daily Queue ($0/mo)</strong><span>PC-off posting via GitHub Actions to Bluesky, Instagram, Facebook, Threads (weekly auto-refresh), Tumblr, Discord, and YouTube Shorts (YouTube Data API v3).</span></li>
@@ -1077,7 +1117,7 @@ $('resetName').addEventListener('click',()=>{$('customName').value='';setApprove
 $('approveBtn').addEventListener('click',()=>{setApproved(!approved);if(approved&&rail)setTimeout(()=>rail.jolt(openAt),110)});
 show();
 
-if('IntersectionObserver' in window){document.documentElement.classList.add('js');const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('near');near.unobserve(e.target)}}),{rootMargin:'1100px 0px'});near.observe($('calc'));near.observe($('watch'))}
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('near');near.unobserve(e.target)}}),{rootMargin:'1100px 0px'});near.observe($('calc'));near.observe($('watch'));near.observe($('price'));near.observe($('more'))}
 const calcPills=[...document.querySelectorAll('.calc-pill')];
 function updateCalc(){
  const saas=calcPills.reduce((sum,b)=>sum+(b.getAttribute('aria-pressed')==='true'?Number(b.dataset.cost):0),0);
@@ -1143,6 +1183,10 @@ mBtns.forEach(b=>b.addEventListener('click',()=>{
  updateMatch();
 }));
 updateMatch();
+// a new best fit swings its tag once
+mBtns.forEach(b=>b.addEventListener('click',()=>{const t=document.querySelector('.tag.matched');if(t)nudge(t,b.dataset.v==='have'?1.5:-1.5,1700)}));
+// the box unpacks when you reach it
+{const c=$('crate');if('IntersectionObserver' in window&&!still.matches){c.classList.add('packed');const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){c.classList.remove('packed');io.disconnect()}},{threshold:.55});io.observe(c)}}
 
 const scrollBar=$('scrollBar');
 const onScroll=()=>{

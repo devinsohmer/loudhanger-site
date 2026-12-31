@@ -16,3 +16,7 @@ Not published (see `.assetsignore`). The site loads the built files in `assets/r
 - `art/curtain.py curtain|rod|frame` renders the fitting room curtain, brass rod and mirror frame. It reuses the setup at the top of `bill.py`.
 - `art/sheet.js` draws the pattern paper and tape measure textures. `art/table.py 1..4` renders the shirt at each step.
 - `art/post2.py` turns the renders into the files in `assets/make`.
+
+## Pricing and Full System art (`assets/box`)
+- `art/goods.py thumb-tee|...` then `art/cardart.py` make the five draft cards. `art/goods.py cards|shop|box-back|box-goods|box-front|tag-sky|tag-marigold` render the rest, using the same garments as the rail.
+- `art/post3.py` turns the renders into the files in `assets/box`.
