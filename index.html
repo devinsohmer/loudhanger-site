@@ -259,30 +259,103 @@ nav.wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;
 .btn.plain:hover{box-shadow:none;transform:none;opacity:.82}
 .nav-links .btn.sm{background:var(--plum);color:#fff}
 
-/* Hero: Clay-inspired 3D Marigold Stage + Plum Band */
-.hero{position:relative;background:var(--marigold);overflow:hidden}
-.hero-stage{position:relative;padding:14px 0 0;background:
- radial-gradient(60% 85% at 50% 42%,rgba(255,244,194,.85) 0%,rgba(255,194,26,0) 70%),
- var(--marigold)}
-.hero-stage::before,.hero-stage::after{content:"";position:absolute;border-radius:999px;pointer-events:none;z-index:0}
-.hero-stage::before{width:28px;height:28px;background:var(--pink);top:22%;left:8%;box-shadow:0 6px 0 rgba(58,15,63,.12);animation:bob 4.8s ease-in-out infinite}
-.hero-stage::after{width:22px;height:22px;background:var(--sky);top:30%;right:10%;box-shadow:0 6px 0 rgba(58,15,63,.12);animation:bob 5.6s ease-in-out .6s infinite reverse}
-.dot-deco{position:absolute;border-radius:999px;pointer-events:none;z-index:0}
-.dot-deco.d1{width:14px;height:14px;background:var(--white);top:58%;left:14%;opacity:.85}
-.dot-deco.d2{width:16px;height:16px;background:var(--red);top:18%;right:22%;opacity:.88}
-.dot-deco.d3{width:12px;height:12px;background:var(--plum);top:62%;right:16%;opacity:.25}
-.rail-3d-wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 12px 6px;display:flex;justify-content:center;perspective:1000px}
-.rail-3d{width:100%;height:auto;max-height:315px;object-fit:contain;filter:drop-shadow(0 24px 22px rgba(58,15,63,.26));transform-origin:center bottom;will-change:transform;animation:floatRail 6.5s ease-in-out infinite}
-.hero-eyebrow-float{position:relative;z-index:2;text-align:center;margin-top:2px}
-.hero-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.82);color:var(--plum);border:2px solid var(--plum);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;letter-spacing:.02em;box-shadow:0 4px 0 rgba(58,15,63,.14)}
-.hero-pill .live-dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
-
 /* Deep Plum Headline Band (directly joined to 3D stage like Clay) */
-.hero-band{position:relative;background:var(--plum);color:#fff;padding:30px 0 36px;border-top:3px solid var(--plum-deep)}
-.hero-band::before{content:"";position:absolute;left:0;right:0;top:-26px;height:28px;background:var(--plum);clip-path:ellipse(60% 100% at 50% 100%);pointer-events:none}
+/* The Loud Rail: painted wall, headline, 3D rail (canvas), hang tag */
+.hero{position:relative;background:var(--plum);overflow-x:clip}
+.hero-stage{--rail-y:232px;position:relative;height:606px;overflow:hidden;background:linear-gradient(180deg,#ffc21a 0,#f7b10b 86%,#3a0f3f 86.2%);user-select:none;-webkit-user-select:none}
+.rail-poster,.rail-canvas{position:absolute;inset:0;width:100%;height:100%}
+.rail-poster img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.rail-canvas{opacity:0;transition:opacity .5s ease;touch-action:pan-y pinch-zoom;cursor:grab}
+.is-live .rail-canvas{opacity:1}
+.is-held .rail-canvas{cursor:grabbing}
+.hero-stage::after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(180deg,rgba(58,15,63,0),#3a0f3f 92%);pointer-events:none}
+.hero-title{position:relative;z-index:2;padding-top:18px;pointer-events:none}
+.hero-pill{display:inline-flex;align-items:center;gap:7px;color:var(--plum);font-size:13px;font-weight:800;letter-spacing:.01em;margin-bottom:8px}
+.hero-pill .live-dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.hero-title h1{font-size:clamp(37px,10.2vw,46px);letter-spacing:-.01em;line-height:1;color:var(--plum-deep)}
+.hero-title h1 span{color:var(--plum)}
+.rack-row{position:absolute;z-index:3;left:0;right:0;bottom:12px;text-align:center;color:#fff}
+.rack-row p{font-size:14px;font-weight:700;margin-bottom:8px;text-shadow:0 1px 8px rgba(35,7,39,.7)}
+.rack{display:flex;justify-content:center;gap:6px}
+.rack button{min-height:44px;min-width:62px;padding:8px 12px;border-radius:999px;border:2px solid rgba(255,255,255,.34);background:rgba(35,7,39,.55);color:#fff;font:800 14px/1 Hanken,sans-serif;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.rack button:hover{border-color:#fff}
+.rack button[aria-pressed="true"]{background:var(--marigold);border-color:var(--marigold);color:var(--plum-deep)}
+.rack button:focus-visible,.tag-close:focus-visible,.tag-flip:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+@media (max-width:360px){.rack{gap:4px}.rack button{min-width:0;padding:8px 9px;font-size:13.5px}}
+/* Hang tag */
+.hang-tag:focus{outline:none}
+.tag-hold{position:relative;z-index:4;width:min(100% - 24px,470px);margin:0 auto;display:none;perspective:1500px}
+.tag-hold.open{display:block;margin-top:-128px;padding-bottom:30px}
+.hero-stage.has-tag .rack-row{opacity:0;pointer-events:none;visibility:hidden}
+.twine{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.hang-tag{position:relative;z-index:1;transform-origin:50% 26px;transform-style:preserve-3d;display:grid;grid-template-columns:minmax(0,1fr);transition:transform .62s cubic-bezier(.3,1.25,.5,1)}
+.hang-tag>*{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.hang-tag .back{transform:rotateY(180deg)}
+.hang-tag.flipped{transform:rotateY(180deg)}
+.hang-tag:not(.flipped) .back,.hang-tag.flipped .front{visibility:hidden;transition:visibility 0s .3s}
+.tag-face{position:relative;color:var(--ink);padding:78px 20px 20px;border-radius:18px;clip-path:polygon(40px 0,calc(100% - 40px) 0,100% 38px,100% 100%,0 100%,0 38px);background:url(assets/rail/paper.webp) 0 0/320px,#fbf3e2}
+.tag-body{filter:drop-shadow(0 2px 0 #d9c7a4) drop-shadow(0 3px 0 #c9b48c) drop-shadow(0 22px 26px rgba(20,3,24,.5));display:grid;grid-template-columns:minmax(0,1fr)}
+.tag-face{height:100%}
+.tag-face::before{content:"";position:absolute;left:50%;top:14px;width:25px;height:25px;margin-left:-12.5px;border-radius:50%;background:radial-gradient(circle,#2a0a2e 0 5.5px,#8a6a2b 6px,#f7dc8f 7.5px,#c79a3c 9.5px,#fff0bf 11px,#8f6c28 12px,transparent 12.6px)}
+.tag-face::after{content:"";position:absolute;left:50%;top:0;width:3.6px;height:26px;margin-left:-1.8px;border-radius:0 0 3px 3px;background:repeating-linear-gradient(168deg,#fff6e4 0 5px,#e8432e 5px 9px);box-shadow:1.5px 2px 2px rgba(35,7,39,.35);z-index:2;pointer-events:none}
+.tag-face>*{position:relative;z-index:1}
+.tag-face h3{font-size:29px;color:var(--plum);text-align:center;overflow-wrap:anywhere;text-shadow:0 1px 0 #fff}
+.tag-sub{text-align:center;font-size:13.5px;font-weight:700;color:var(--muted);margin:2px 0 12px}
+.tag-close,.tag-flip{position:absolute!important;top:34px;z-index:3!important;min-height:44px;min-width:44px;background:none;border:0;cursor:pointer;font:800 13.5px/1 Hanken,sans-serif;color:var(--plum);text-decoration:underline;text-underline-offset:3px}
+.tag-close{right:10px}.tag-flip{left:10px}
+.facts-list{list-style:none;margin:14px 0 18px}
+.facts-list li{padding:12px 4px;font-weight:700;font-size:18px;color:var(--plum);border-bottom:1.5px dashed rgba(58,15,63,.3);text-align:center}
+.demo-link-card{display:block;text-decoration:none;background:var(--plum);color:#fff;border-radius:12px;padding:13px 16px;font-weight:700;font-size:15px}
+.demo-link-card span{color:var(--marigold);display:block;font-size:13.5px;margin-top:2px}
+.stamp{position:absolute!important;z-index:4!important;right:0;bottom:calc(100% + 12px);font:400 31px/1 Bagel,sans-serif;letter-spacing:.05em;color:#d5281a;border:4px solid;border-radius:9px;padding:7px 13px 5px;transform:rotate(-11deg);opacity:0;mix-blend-mode:multiply;pointer-events:none;-webkit-mask:url(assets/rail/ink.webp) 0 0/210px;mask:url(assets/rail/ink.webp) 0 0/210px}
+.is-approved .stamp{opacity:.88;animation:stamp .26s cubic-bezier(.5,0,.9,.6)}
+@keyframes stamp{from{transform:rotate(-5deg) scale(2.3);opacity:0}70%{opacity:.7}to{transform:rotate(-11deg) scale(1);opacity:.88}}
+.hang-tag.thud{animation:thud .22s .24s ease-out}
+@keyframes thud{40%{transform:translateY(5px) rotate(-.7deg)}}
+.tag-hold.drop .hang-tag{animation:tagdrop .95s cubic-bezier(.25,.8,.35,1)}
+@keyframes tagdrop{0%{transform:translateY(-70px) rotate(9deg) rotateY(64deg);opacity:0}25%{opacity:1}45%{transform:rotate(-4.2deg) rotateY(-14deg)}70%{transform:rotate(1.8deg) rotateY(5deg)}100%{transform:none}}
+
+.hero-band{position:relative;background:var(--plum);color:#fff;padding:14px 0 38px}
+@media (max-width:859px){
+ .hero-copy{display:flex;flex-direction:column-reverse}
+ .hero-copy .acts{margin-bottom:20px}
+ .hero-copy p{margin-bottom:0}
+}
+@media (min-width:860px){
+ .hero-stage{--rail-y:246px;height:730px}
+ .hero-title{padding-top:34px}
+ .hero-title h1{font-size:clamp(42px,4.1vw,59px)}
+ .hero-pill{font-size:14.5px;margin-bottom:10px}
+ .rack-row{bottom:20px}.rack-row p{font-size:15.5px}
+ .rack{gap:10px}.rack button{min-width:86px}
+ .tag-hold.open{position:absolute;top:52px;right:max(24px,calc(50vw - var(--wrap)/2));margin:0;width:420px;padding:0}
+ .hero-stage.has-tag .rack-row{opacity:1;visibility:visible;pointer-events:auto;right:auto;left:max(24px,calc(50vw - var(--wrap)/2));width:560px}
+ .has-tag .rack-row p{visibility:hidden}
+ .hero .hero-grid{display:block}
+ .hero-copy{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+ .hero-copy p{margin-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){
+ .tag-hold.drop .hang-tag,.is-approved .stamp,.hang-tag.thud{animation:none}
+ .hang-tag{transition:none}.rail-canvas{transition:none}
+}
+.tag-face .pick{justify-content:center;gap:6px 14px;margin-bottom:8px}
+.tag-face .pick button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;min-height:44px;padding:6px 1px;font-size:15px;color:var(--muted)}
+.tag-face .pick button[aria-pressed="true"]{background:none;color:var(--plum);border-color:var(--red)}
+.tag-face #text{min-height:172px;font-size:17px}
+.tag-face #text p{margin-bottom:9px}
+.tag-face .draft-acts{justify-content:center;margin:6px 0 12px}
+.tag-face .draft-acts .btn{min-height:46px}
+.tag-face .status-pill{display:block;width:max-content;max-width:100%;margin:0 auto 14px;background:none;border:0;padding:0;font-size:14px;color:var(--plum)}
+.tag-face .status-pill.approved{background:none;color:#124d27}
+.tag-face .try-row{border-top:1.5px dashed rgba(58,15,63,.3);padding-top:14px;margin-bottom:10px}
+.tag-face .try-row input{background:rgba(255,255,255,.75);border-color:rgba(58,15,63,.35);font-size:16px;min-height:46px}
+.tag-face .try-row button{background:none;border-color:rgba(58,15,63,.35)}
+.demo-link-card+.tag-foot{margin-top:16px}
+.tag-foot{text-align:center;font-size:13px;color:var(--muted);font-weight:600}
+
 .hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:32px;align-items:end}
-.hero-band h1{font-size:clamp(38px,5.6vw,68px);letter-spacing:-.01em;color:#fff;line-height:1.02}
-.hero-band h1 span{color:var(--marigold)}
 .hero-copy p{font-size:17.5px;color:rgba(255,255,255,.88);margin-bottom:20px}
 .hero-copy strong{color:#fff}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -300,30 +373,6 @@ section{padding:72px 0}
 
 /* Section 1: Interactive Draft Studio (Dabbit-inspired tactile workbench) */
 .studio-sec{background:var(--cream);background-image:radial-gradient(rgba(58,15,63,.06) 1.2px,transparent 1.2px);background-size:24px 24px}
-.rail-bar{background:var(--marigold);border:3px solid var(--plum);border-radius:var(--r);padding:14px 16px 12px;box-shadow:0 8px 0 var(--plum);margin-bottom:26px}
-.rail-bar-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.rail-cue{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--plum)}
-.rack{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%}
-.rack button{background:rgba(255,255,255,.72);border:2.5px solid transparent;border-radius:16px;padding:8px 6px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:Hanken,sans-serif;font-weight:800;font-size:14px;color:var(--plum);transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease}
-.rack button:hover{transform:translateY(-3px);background:#fff}
-.rack button[aria-pressed="true"]{background:#fff;border-color:var(--plum);box-shadow:0 5px 0 var(--plum);transform:translateY(-2px)}
-.rack svg{width:100%;max-width:108px;height:auto;overflow:visible}
-.rack .g{stroke:var(--plum);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.rack .n{fill:none}
-.reswing{animation:swing .55s ease}
-
-.draft-bench{display:grid;grid-template-columns:.82fr 1.18fr;gap:22px;align-items:stretch}
-.bench-card{background:#fff;border:2.5px solid var(--plum);border-radius:var(--r);padding:24px;box-shadow:0 8px 0 rgba(58,15,63,.09)}
-.facts-card{background:var(--pink-soft);display:flex;flex-direction:column;justify-content:space-between}
-.facts-card h3{font-size:28px;color:var(--plum);margin-bottom:4px}
-.facts-sub{font-size:13.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px}
-.facts-list{list-style:none;display:grid;gap:9px;margin-bottom:18px}
-.facts-list li{background:#fff;border:2px solid rgba(58,15,63,.12);border-radius:12px;padding:10px 14px;font-weight:700;color:var(--plum);display:flex;align-items:center;gap:8px}
-.facts-list li::before{content:"•";color:var(--red);font-size:20px;line-height:1}
-.demo-link-card{display:block;text-decoration:none;background:var(--plum);color:#fff;border-radius:14px;padding:13px 16px;font-weight:700;font-size:14.5px;transition:transform .14s ease}
-.demo-link-card:hover{transform:translateY(-2px)}
-.demo-link-card span{color:var(--marigold);display:block;font-size:13px;margin-top:2px}
-
 .draft-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .draft-head h3{font-size:24px;color:var(--plum)}
 .status-pill{font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--marigold-soft);color:var(--plum);border:1.5px solid var(--plum)}
@@ -479,34 +528,26 @@ footer .mail{display:inline-block;font-size:20px;font-weight:800;color:var(--mar
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
 .reveal.in{opacity:1;transform:none}
 
-@keyframes floatRail{0%,100%{transform:translateY(0px) rotate(0deg)}50%{transform:translateY(-8px) rotate(-.4deg)}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes swing{0%{transform:rotate(0)}25%{transform:rotate(6deg)}55%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}100%{transform:rotate(0)}}
 
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- .rail-3d,.hero-stage::before,.hero-stage::after,.reswing{animation:none!important}
  .reveal{opacity:1;transform:none;transition:none}
 }
 
 /* Mobile responsive */
 @media (max-width:960px){
- .hero-grid,.stack-layout,.draft-bench,.faq-grid{grid-template-columns:1fr}
+ .hero-grid,.stack-layout,.faq-grid{grid-template-columns:1fr}
  .feat-grid{grid-template-columns:repeat(2,1fr)}
  .extra{grid-template-columns:1fr}
  .faq-grid h2{position:static}
 }
 @media (max-width:720px){
  .nav-links a:not(.btn){display:none}
- .hero-band{padding:32px 0 38px}
- .rack{grid-template-columns:repeat(5,1fr);gap:6px}
- .rack button{padding:6px 3px 8px;font-size:12px}
  .stack-tiles{grid-template-columns:repeat(2,1fr)}
  .calc-results,.tags,.matcher-grid,.step-detail,.note-strip{grid-template-columns:1fr}
  .step-tabs{grid-template-columns:repeat(2,1fr)}
  .feat-grid{grid-template-columns:1fr}
  section{padding:52px 0}
- .hero-pill{font-size:11.5px;padding:5px 12px;white-space:nowrap}
 }
 </style>
 </head>
@@ -533,21 +574,56 @@ footer .mail{display:inline-block;font-size:20px;font-weight:800;color:var(--mar
 </div>
 
 <header class="hero">
- <div class="hero-stage">
-  <span class="dot-deco d1" aria-hidden="true"></span>
-  <span class="dot-deco d2" aria-hidden="true"></span>
-  <span class="dot-deco d3" aria-hidden="true"></span>
-  <div class="hero-eyebrow-float">
+ <div class="hero-stage" id="samples">
+  <picture class="rail-poster"><source media="(min-width:860px)" srcset="assets/rail/poster-wide.webp"><img src="assets/rail/poster-phone.webp" alt="A clothes rail against a marigold wall, holding a white tee with a pink bus, a pink hoodie, a blue tote, a striped towel and red socks on plum hangers." fetchpriority="high" decoding="async"></picture>
+  <canvas class="rail-canvas" id="railCanvas" aria-hidden="true"></canvas>
+  <div class="hero-title wrap">
    <span class="hero-pill"><span class="live-dot" aria-hidden="true"></span>Creator Shops · Fourthwall &amp; Shopify</span>
+   <h1>Own your shop.<br><span>Ditch the monthly tool bill.</span></h1>
   </div>
-  <div class="rail-3d-wrap">
-   <img class="rail-3d" id="heroRail" src="assets/lh-hero-rail.webp" width="1440" height="680" fetchpriority="high" decoding="async" alt="Stylized 3D merch rail in Loud Hanger brand colors holding a white tee, pink hoodie, and sky-blue tote bag on marigold hangers.">
+  <div class="rack-row">
+   <p id="railCue">Shove the rail. Tap any item to read its tag.</p>
+   <div class="rack" role="group" aria-label="Pick a sample product">
+    <button type="button" aria-pressed="false">Tee</button><button type="button" aria-pressed="false">Hoodie</button><button type="button" aria-pressed="false">Tote</button><button type="button" aria-pressed="false">Towel</button><button type="button" aria-pressed="false">Socks</button>
+   </div>
+  </div>
+ </div>
+ <div class="tag-hold" id="tagHold">
+  <svg class="twine" aria-hidden="true"><path id="twineA" fill="none" stroke="#fff6e4" stroke-width="3.4" stroke-linecap="round"/><path id="twineB" fill="none" stroke="#e8432e" stroke-width="3.4" stroke-dasharray="4 5"/></svg>
+  <div class="hang-tag" id="hangTag" role="region" aria-label="Hang tag" tabindex="-1">
+   <div class="tag-body front"><div class="tag-face" id="previewBox">
+    <button class="tag-flip" type="button" data-flip>Facts</button>
+    <button class="tag-close" type="button" data-close>Put it back</button>
+    <h3 id="name">Last Stop Tee</h3>
+    <p class="tag-sub">The draft you’d get</p>
+    <div class="pick" id="pick" role="group" aria-label="Pick a format"></div>
+    <div id="text" aria-live="polite"><p>Missed the last one? Same.</p><p>The Last Stop Tee is heavyweight cotton in four colors, S to 3XL. Which one’s riding home with you?</p><p>#merch #graphictee #nightbus</p></div>
+    <div class="draft-acts">
+     <span class="stamp" aria-hidden="true">Approved</span>
+     <button class="btn approve-btn sm" type="button" id="approveBtn" aria-pressed="false">Approve this draft</button>
+     <button class="btn outline sm" type="button" id="copySample">Copy sample</button>
+    </div>
+    <span class="status-pill" id="statusPill">Draft only · waits for your approval</span>
+    <div class="try-row">
+     <input id="customName" type="text" maxlength="40" placeholder="Try your own product (e.g. Midnight Mug)" aria-label="Try your own product name" autocomplete="off">
+     <button type="button" id="resetName">Reset</button>
+    </div>
+    <p class="tag-foot">Practice examples · nothing posts automatically</p>
+   </div></div>
+   <div class="tag-body back"><div class="tag-face">
+    <button class="tag-flip" type="button" data-flip>Draft</button>
+    <button class="tag-close" type="button" data-close>Put it back</button>
+    <h3 id="nameBack" aria-hidden="true">Last Stop Tee</h3>
+    <p class="tag-sub">What the shop listing says</p>
+    <ul class="facts-list" id="facts"><li>Heavyweight cotton</li><li>Four colors</li><li>Sizes S to 3XL</li></ul>
+    <a class="demo-link-card" href="demo/" target="_blank" rel="noopener">Open full practice sample page →<span>See a live mock product draft pack (labeled practice)</span></a>
+    <p class="tag-foot">Practice examples · nothing posts automatically</p>
+   </div></div>
   </div>
  </div>
  <div class="hero-band">
   <div class="wrap">
    <div class="hero-grid">
-    <h1>Own your shop.<br><span>Ditch the monthly tool bill.</span></h1>
     <div class="hero-copy">
      <p>Complete setups for <strong>creator shops and small product brands</strong>—apparel, totes, mugs, prints, digital goods, and more. Your storefront, site, daily posting queue, email, and community run on <strong>free-tier tools inside accounts you own</strong>. You just cover your AI sub (~$20/mo) and optional extras.</p>
      <div class="acts">
@@ -567,66 +643,9 @@ footer .mail{display:inline-block;font-size:20px;font-weight:800;color:var(--mar
  </div>
 </header>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="hook" class="g n"><path d="M86 24a14 14 0 1 1 18 13c-4 2-4 5-4 14L38 92h124L100 51" stroke-width="6"/></g></defs></svg>
-
 <main id="main">
-<!-- Interactive Draft Studio -->
-<section class="studio-sec" id="samples"><div class="wrap">
- <div class="sec-head">
-  <span class="sec-kicker">Interactive Preview</span>
-  <h2 class="two-tone">Tap any item on the rail.<span>Preview real AI drafts written only from product facts.</span></h2>
- </div>
- <div class="rail-bar">
-  <div class="rail-bar-top">
-   <span class="rail-cue">Pick a sample product on the rail</span>
-   <span class="small" style="color:var(--plum);font-weight:700">Practice examples · nothing posts automatically</span>
-  </div>
-  <div class="wrap rack" role="group" aria-label="Pick a sample product">
-  <button type="button" aria-pressed="true"><svg viewBox="0 0 200 250" aria-hidden="true"><use href="#hook"/><path class="g" fill="#fff" d="M72 78 34 96 8 142l34 22 14-18v88h88v-88l14 18 34-22-26-46-38-18c-8 20-48 20-56 0Z"/><g class="g"><rect x="72" y="126" width="56" height="42" rx="9" fill="#ff7bac"/><path class="n" d="M72 146h56M100 126v20"/><circle cx="86" cy="170" r="7" fill="#fff"/><circle cx="114" cy="170" r="7" fill="#fff"/></g></svg><span>Tee</span></button>
-  <button type="button" aria-pressed="false"><svg viewBox="0 0 200 250" aria-hidden="true"><use href="#hook"/><path class="g" fill="#ff7bac" d="M70 76 36 96 14 206l30 8 12-52v72h88v-72l12 52 30-8-22-110-34-20Z"/><path class="g" fill="#ff7bac" d="M68 78c0-26 64-26 64 0 0 20-16 32-32 32S68 98 68 78Z"/><path class="g" fill="#3a0f3f" d="M82 80c4-12 32-12 36 0 0 10-8 18-18 18s-18-8-18-18Z"/><path class="g n" d="M88 108v26M112 108v22M74 212l10-34h32l10 34Z"/></svg><span>Hoodie</span></button>
-  <button type="button" aria-pressed="false"><svg viewBox="0 0 200 250" aria-hidden="true"><use href="#hook"/><path class="g n" d="M66 130C66 60 134 60 134 130" stroke-width="9"/><path class="g" fill="#8fd6ff" d="M42 122h116l8 112H34Z"/><g class="g" fill="#fff"><circle cx="82" cy="172" r="15"/><circle cx="112" cy="160" r="10"/><circle cx="116" cy="194" r="18"/></g></svg><span>Tote</span></button>
-  <button type="button" aria-pressed="false"><svg viewBox="0 0 200 250" aria-hidden="true"><use href="#hook"/><path class="g" fill="#fff" d="M50 88h100v146H50Z"/><path fill="#e8432e" d="M53 112h94v26H53zM53 164h94v26H53z"/><path class="g n" d="M50 88h100v146H50ZM60 234v10M80 234v10M100 234v10M120 234v10M140 234v10"/></svg><span>Towel</span></button>
-  <button type="button" aria-pressed="false"><svg viewBox="0 0 200 250" aria-hidden="true"><use href="#hook"/><g class="g"><path fill="#e8432e" d="M56 92h36v76c0 8 4 12 10 18l8 8c14 16-6 38-24 26l-24-20c-4-4-6-8-6-14Z"/><path fill="#fff" d="M56 104h36v16H56zM56 136h36v16H56z"/><path fill="#e8432e" d="M112 92h36v76c0 8 4 12 10 18l8 8c14 16-6 38-24 26l-24-20c-4-4-6-8-6-14Z"/><path fill="#fff" d="M112 104h36v16h-36zM112 136h36v16h-36z"/><path d="M74 78v18M130 78v18" stroke-width="10"/></g></svg><span>Socks</span></button>
- </div>
- </div>
-
- <div class="draft-bench reveal">
-  <div class="bench-card facts-card">
-   <div>
-    <h3 id="name">Last Stop Tee</h3>
-    <p class="facts-sub">What the shop listing says</p>
-    <ul class="facts-list" id="facts">
-     <li>Heavyweight cotton</li>
-     <li>Four colors</li>
-     <li>Sizes S to 3XL</li>
-    </ul>
-   </div>
-   <a class="demo-link-card" href="demo/" target="_blank" rel="noopener">
-    Open full practice sample page →
-    <span>See a live mock product draft pack (labeled practice)</span>
-   </a>
-  </div>
-
-  <div class="bench-card">
-   <div class="draft-head">
-    <h3>The draft you’d get</h3>
-    <span class="status-pill" id="statusPill">Draft only · waits for your approval</span>
-   </div>
-   <div class="try-row">
-    <input id="customName" type="text" maxlength="40" placeholder="Try your own product (e.g. Midnight Mug)" autocomplete="off">
-    <button type="button" id="resetName">Reset</button>
-   </div>
-   <div class="pick" id="pick" role="group" aria-label="Pick a format"></div>
-   <div class="preview-box" id="previewBox">
-    <div id="text" aria-live="polite"><p>Missed the last one? Same.</p><p>The Last Stop Tee is heavyweight cotton in four colors, S to 3XL. Which one’s riding home with you?</p><p>#merch #graphictee #nightbus</p></div>
-    <div class="draft-acts">
-     <button class="btn approve-btn sm" type="button" id="approveBtn" aria-pressed="false">Approve this draft</button>
-     <button class="btn outline sm" type="button" id="copySample">Copy sample</button>
-    </div>
-   </div>
-  </div>
- </div>
-
+<!-- Notes under the rail -->
+<section class="studio-sec" aria-label="How your drafts are handled"><div class="wrap">
  <div class="note-strip">
   <div class="note-mini"><strong>Nothing posts without you:</strong> In Starter and Shop Launch, drafts land in your Google Drive. In The Full System, GitHub Actions posts daily <strong>only after you approve each post</strong>.</div>
   <div class="note-mini"><strong>Your choice of AI workspace:</strong> Built in <strong>Claude</strong> or <strong>Google Antigravity</strong> inside your own accounts and private repo. Always review AI drafts before publishing.</div>
@@ -885,8 +904,8 @@ const items=[
   ['*Socks for changing trains','Transfer Socks. Crew length, one size, striped cuff.'],
   ['Vertical 9:16. Low camera at floor level. Two feet in the socks step off a train and onto the platform, then stop side by side. Keep the stripes exactly as in the photo.']]}
 ];
-const $=i=>document.getElementById(i),rack=[...document.querySelectorAll('.rack button')];
-let item=0,format=0,approved=false;
+const $=i=>document.getElementById(i),rack=[...document.querySelectorAll('.rack button')],stage=$('samples'),tag=$('hangTag');
+let item=0,format=0,approved=false,rail=null,openAt=-1;
 const swapName=(s,orig,custom)=>custom?s.split(orig).join(custom):s;
 const para=(tag,s)=>{const e=document.createElement(tag);if(s[0]==='*'){const b=document.createElement('b');b.textContent=s.slice(1);e.append(b)}else e.textContent=s;return e};
 const tabs=formats.map((f,i)=>{const b=document.createElement('button');b.type='button';b.textContent=f;b.addEventListener('click',()=>{format=i;show()});$('pick').append(b);return b});
@@ -898,7 +917,7 @@ function setApproved(val){
  $('statusPill').classList.toggle('approved',approved);
  $('statusPill').textContent=approved?'Approved ✓ · ready for your queue':'Draft only · waits for your approval';
 }
-function show(swing){
+function show(){
  const p=items[item];
  const custom=$('customName').value.trim();
  const shown=custom||p.name;
@@ -906,25 +925,50 @@ function show(swing){
  $('facts').replaceChildren(...p.facts.map(f=>para('li',f)));
  $('text').replaceChildren(...p.d[format].map(s=>para('p',swapName(s,p.name,custom))));
  rack.forEach((b,i)=>{
-  b.setAttribute('aria-pressed',i===item);
-  if(swing&&i===item){const svg=b.querySelector('svg');svg.classList.remove('reswing');void svg.offsetWidth;svg.classList.add('reswing');}
+  b.setAttribute('aria-pressed',i===openAt);
  });
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===format));
 }
+// The Loud Rail: opening and closing the hang tag. The 3D part lives in assets/rail/rail.js.
+const hold=$('tagHold'),still=matchMedia('(prefers-reduced-motion:reduce)');
+function openItem(i,focus){
+ const fresh=openAt!==i;
+ if(!fresh){closeItem(focus);return}
+ item=openAt=i;setApproved(false);tag.classList.remove('flipped');show();$('nameBack').textContent=$('name').textContent;
+ stage.classList.add('has-tag');hold.classList.remove('drop');hold.classList.add('open');void hold.offsetWidth;hold.classList.add('drop');
+ if(rail)rail.select(i);else twine(null);
+ if(focus)tag.focus({preventScroll:true});
+ const r=hold.getBoundingClientRect(),need=Math.min(r.top-innerHeight*.42,stage.getBoundingClientRect().top+40);
+ if(innerWidth<860&&need>0)scrollBy({top:need,behavior:still.matches?'auto':'smooth'});
+}
+function closeItem(focus){
+ const was=openAt;openAt=-1;hold.classList.remove('open','drop');stage.classList.remove('has-tag');show();
+ if(rail)rail.select(-1);
+ if(focus&&was>=0)rack[was].focus({preventScroll:true});
+}
+function twine(p){
+ if(openAt<0)return;
+ if(!p){$('twineA').setAttribute('d','');$('twineB').setAttribute('d','');return}
+ const s=stage.getBoundingClientRect(),h=hold.getBoundingClientRect(),x=s.left-h.left+p[0],y=s.top-h.top+p[1],ex=h.width/2;
+ // over the top edge of the tag, with a little slack
+ const lift=y>40?-34:Math.min(-34,y*.3),d=`M${x.toFixed(1)} ${y.toFixed(1)}C${(x+(ex-x)*.12-p[2]*50).toFixed(1)} ${(y+(y>40?-60:46)).toFixed(1)} ${(ex-(ex-x)*.12).toFixed(1)} ${lift.toFixed(1)} ${ex} 3`;
+ $('twineA').setAttribute('d',d);$('twineB').setAttribute('d',d);
+}
 rack.forEach((b,i)=>{
- b.addEventListener('click',()=>{item=i;setApproved(false);show(true)});
- b.addEventListener('keydown',e=>{
-  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-   e.preventDefault();
-   item=(item+(e.key==='ArrowRight'?1:-1)+rack.length)%rack.length;
-   setApproved(false);show(true);rack[item].focus();
-  }
- });
+ b.addEventListener('click',e=>openItem(i,e.detail===0));
+ b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();rack[(i+(e.key==='ArrowRight'?1:-1)+rack.length)%rack.length].focus()}});
 });
-$('customName').addEventListener('input',()=>show(false));
-$('resetName').addEventListener('click',()=>{$('customName').value='';setApproved(false);show(false)});
-$('approveBtn').addEventListener('click',()=>setApproved(!approved));
-show(false);
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',e=>closeItem(e.detail===0)));
+document.querySelectorAll('[data-flip]').forEach(b=>b.addEventListener('click',()=>{const f=tag.classList.toggle('flipped');tag.querySelector((f?'.back':'.front')+' [data-flip]').focus({preventScroll:true})}));
+hold.addEventListener('keydown',e=>{if(e.key==='Escape')closeItem(true)});
+// Heavy art loads after the page itself, and only on browsers that can draw it.
+const loadRail=()=>import('./assets/rail/rail.js').then(m=>m.default({stage,canvas:$('railCanvas'),base:'assets/rail/',reduced:()=>still.matches,onPick:i=>openItem(i),onFrame:twine,onReady:a=>{rail=window.loudRail=a;if(openAt>=0)a.select(openAt);else a.enter();stage.classList.add('is-live')}})).catch(e=>console.warn('Rail stays a picture:',e.message));
+const whenIdle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:1200}):setTimeout(f,200);
+if(document.readyState==='complete')whenIdle(loadRail);else addEventListener('load',()=>whenIdle(loadRail));
+$('customName').addEventListener('input',()=>show());
+$('resetName').addEventListener('click',()=>{$('customName').value='';setApproved(false);show()});
+$('approveBtn').addEventListener('click',()=>{setApproved(!approved);if(approved&&rail)setTimeout(()=>rail.jolt(openAt),110)});
+show();
 
 const calcPills=[...document.querySelectorAll('.calc-pill')];
 function updateCalc(){
@@ -983,23 +1027,6 @@ mBtns.forEach(b=>b.addEventListener('click',()=>{
  updateMatch();
 }));
 updateMatch();
-
-// Subtle interactive 3D tilt on desktop hover over the hero rail
-const heroRail=$('heroRail');
-if(heroRail && window.matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
- const stage=document.querySelector('.hero-stage');
- stage.addEventListener('pointermove',e=>{
-  const r=stage.getBoundingClientRect();
-  const x=(e.clientX-r.left)/r.width - .5;
-  const y=(e.clientY-r.top)/r.height - .5;
-  heroRail.style.animation='none';
-  heroRail.style.transform=`rotateY(${(x*10).toFixed(2)}deg) rotateX(${(-y*6).toFixed(2)}deg) translateY(-4px)`;
- });
- stage.addEventListener('pointerleave',()=>{
-  heroRail.style.transform='';
-  heroRail.style.animation='';
- });
-}
 
 const scrollBar=$('scrollBar');
 const onScroll=()=>{
