@@ -1,7 +1,14 @@
 // Cloudflare's file hosting ignores Range requests, which Safari needs to play
-// video. This answers them for /social/*.mp4 and gives missing pages a plain 404.
+// video. This answers them for /social/*.mp4 and gives missing pages the empty-hanger 404.
 
-const NOT_FOUND = `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title><body style="font-family:sans-serif;text-align:center;padding:20vh 1rem"><h1>Page not found</h1><p><a href="/">Go to the Loud Hanger home page</a></p></body></html>`;
+const NOT_FOUND = `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title><style>
+@font-face{font-family:Bagel;src:url(/assets/fonts/bagel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;src:url(/assets/fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;background:#43144a url(/assets/end/wall-plum.webp) 0 0/420px;color:#fff;font-family:Hanken,sans-serif;text-align:center;overflow-x:hidden}
+.rod{height:clamp(300px,52vh,480px);background:url(/assets/end/bare.webp) center 0/auto 100% repeat-x}
+h1{font:400 clamp(40px,9vw,76px)/1.05 Bagel,sans-serif;color:#ffc21a;margin:0 16px 26px}p{margin:0 16px 48px}
+a{position:relative;display:inline-flex;align-items:center;min-height:56px;padding:12px 28px;border-radius:999px;background:#ffc21a;color:#230727;font-weight:800;font-size:18px;text-decoration:none}a::after{content:"";position:absolute;inset:4px;border:1.5px dashed;border-radius:inherit;opacity:.5}a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+</style><body><div class="rod" aria-hidden="true"></div><h1>Page not found</h1><p><a href="/">Go to the Loud Hanger home page</a></p></body></html>`;
 
 // Returns [start, end], null to ignore the header, or false if out of bounds.
 export function parseRange(header, size) {
