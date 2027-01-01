@@ -148,6 +148,7 @@ Plain and a little cheeky, like a shop owner who knows the trade. Say the price,
 - **Buttons:** 48 px tall, 44 px for small ones.
 - **Hang tag:** product name, short facts, then the action. It can be flipped.
 - **Cost calculator:** rows on a receipt, ticked or crossed out with a pen.
+- **Form page (/start/):** five hang tags on a brass rail. The picked one drops, gets a red inked tick, and a pinned paper slip shows its questions. On phones the tags lie on their side. Every question lives in `start/questions.js`.
 - **Price tags:** the matching package gets the round red "Best fit for you" sticker.
 
 ## Do's and Don'ts

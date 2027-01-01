@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start Your Shop or Website | Loud Hanger by Devin Sohmer</title>
+<meta name="description" content="Tell Devin what you want built: a Fourthwall shop, a Shopify shop, or a website for your book, band, business or idea. The questions change to fit.">
+<link rel="canonical" href="https://loudhanger.com/start/">
+<meta name="theme-color" content="#ffc21a">
+<meta property="og:title" content="Tell me what you want built">
+<meta property="og:description" content="A Fourthwall shop, a Shopify shop, or a website for anything you need. Pick one and the questions change to fit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://loudhanger.com/start/">
+<meta property="og:image" content="https://loudhanger.com/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffc21a'/%3E%3Cpath d='M26 18a6 6 0 1 1 8 6c-2 1-2 2-2 5L10 44c-3 2-2 5 1 5h42c3 0 4-3 1-5L32 29' fill='none' stroke='%233a0f3f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Bagel;src:url(/assets/fonts/bagel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;src:url(/assets/fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--gold:#ffc21a;--plum:#3a0f3f;--deep:#230727;--pink:#ff7bac;--sky:#8fd6ff;--red:#c42414;--paper:url(/assets/rail/paper.webp)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:90px}
+body{margin:0;font:17px/1.55 Hanken,system-ui,-apple-system,sans-serif;color:var(--deep);background:#8fd6ff url(/assets/end/wall-sky.webp) 0 0/420px;overflow-x:hidden}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto;position:relative}
+a{color:inherit}
+h1,h2{font-family:Bagel,Hanken,sans-serif;font-weight:400;line-height:1.06;margin:0;color:var(--plum);text-wrap:balance}
+.skip{position:absolute;left:-9999px;top:0;background:var(--plum);color:#fff;padding:12px 18px;z-index:99;font-weight:700}.skip:focus{left:0}
+
+/* cloth top bar, same as the home page */
+.nav-bar{position:sticky;top:0;z-index:20;background:linear-gradient(rgba(255,255,255,.2),transparent 40%,rgba(120,60,0,.16)),url(/assets/bill/canvas.webp) 0 0/84px,var(--gold);background-blend-mode:normal,multiply,normal;box-shadow:0 1px 0 #c98f00,0 5px 9px rgba(70,20,0,.26)}
+.nav-bar::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2.5px;background:repeating-linear-gradient(90deg,rgba(58,15,63,.24) 0 10px,transparent 10px 17px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:66px;padding:6px 0}
+.mark{display:flex;min-height:44px;align-items:center;gap:10px;text-decoration:none;font:400 21px/1 Bagel,sans-serif;color:var(--plum);white-space:nowrap}
+.mark svg{width:34px;height:28px;fill:none;stroke:var(--plum);stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mark small{display:block;font:700 11.5px/1.5 Hanken,sans-serif;opacity:.85}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:999px;background:var(--plum);color:#fff;border:2px solid var(--plum);font-weight:800;font-size:17px;text-decoration:none;transition:transform .14s}
+.btn::after{content:"";position:absolute;inset:3px;border:1.5px dashed currentColor;border-radius:inherit;opacity:.5;pointer-events:none}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.mark:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn.outline{background:transparent;color:var(--plum)}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:14.5px;white-space:nowrap}
+
+
+button.btn{font-family:inherit;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:progress;transform:none}
+
+header{padding:46px 0 0}
+h1{font-size:clamp(38px,5.6vw,64px)}
+header p{font-size:clamp(18px,2vw,20px);font-weight:600;margin:12px 0 0;max-width:36em}
+
+/* five hang tags on a brass rail. The one you pick drops and gets inked. */
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.rail{position:relative;margin-top:34px;padding-top:12px}
+.rail::before{content:"";position:absolute;left:-14px;right:-14px;top:0;height:16px;border-radius:9px;background:linear-gradient(#fff3c4,#e0b04a 24%,#a9772a 62%,#6f4710);box-shadow:0 9px 7px rgba(20,50,90,.28)}
+.tags{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.ctag{position:relative;display:block;padding-top:44px;cursor:pointer;transform-origin:50% 0;transition:transform .45s cubic-bezier(.3,1.25,.5,1);-webkit-tap-highlight-color:transparent}
+.ctag::before{content:"";position:absolute;left:50%;top:-24px;width:30px;height:96px;margin-left:-15px;background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 96' fill='none' stroke-width='3.6'%3E%3Cpath id='a' d='M14 94C4 62 2 34 4 16 6 1 24 1 26 16c2 18 0 46-10 78' stroke='%23fff6e4'/%3E%3Cpath d='M14 94C4 62 2 34 4 16 6 1 24 1 26 16c2 18 0 46-10 78' stroke='%23e8432e' stroke-dasharray='4 6'/%3E%3C/svg%3E");filter:drop-shadow(3px 3px 2px rgba(20,50,90,.35))}
+.ctag input,.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.card{position:relative;display:block;height:100%;filter:drop-shadow(0 2px 0 rgba(35,7,39,.28)) drop-shadow(5px 10px 9px rgba(20,50,90,.34))}
+.face{display:block;height:100%;min-height:190px;padding:56px 16px 20px;text-align:center;background:var(--paper) 0 0/320px,var(--c);background-blend-mode:multiply;clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%,0 26px)}
+.face::before{content:"";position:absolute;left:50%;top:14px;width:25px;height:25px;margin-left:-12.5px;border-radius:50%;background:radial-gradient(circle,#2a0a2e 0 5.5px,#8a6a2b 6px,#f7dc8f 7.5px,#c79a3c 9.5px,#fff0bf 11px,#8f6c28 12px,transparent 12.6px)}
+.face b{display:block;font:400 24px/1.08 Bagel,sans-serif;color:var(--plum);text-wrap:balance}
+.face small{display:block;margin-top:8px;font-size:15.5px;line-height:1.38;font-weight:600}
+.ctag:nth-child(1){--c:#ffc933;--r:-.8deg}.ctag:nth-child(2){--c:#ff9dc2;--r:.7deg}.ctag:nth-child(3){--c:#fff8ea;--r:-.5deg}.ctag:nth-child(4){--c:#ffb199;--r:.9deg}.ctag:nth-child(5){--c:#d9c6e6;--r:-.7deg}
+.ctag{transform:rotate(var(--r))}
+.ctag:hover{transform:rotate(calc(var(--r)*-1.6))}
+.ctag:has(:checked){transform:translateY(16px) rotate(0)}
+.ctag:has(:focus-visible) .card{outline:3px solid var(--plum);outline-offset:5px;border-radius:6px}
+.inked{position:absolute;right:-7px;bottom:-9px;width:54px;height:54px;border-radius:50%;background:#cf2618;box-shadow:2px 4px 5px rgba(70,20,0,.4),inset 0 0 0 3px #cf2618,inset 0 0 0 4.5px rgba(255,255,255,.8);display:grid;place-items:center;opacity:0;transform:scale(1.7) rotate(14deg);transition:transform .26s cubic-bezier(.4,0,.6,1),opacity .12s}
+.inked svg{width:28px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.ctag :checked~.card .inked{opacity:1;transform:rotate(-8deg)}
+
+/* the order slip */
+.slip{position:relative;max-width:820px;margin:58px auto 0;padding:54px clamp(20px,6vw,64px) 46px;background:linear-gradient(100deg,rgba(255,255,255,.55),transparent 55%,rgba(160,120,60,.13)),var(--paper) 0 0/320px,#fffaf0;box-shadow:0 1px 1px rgba(20,40,80,.3),8px 13px 17px rgba(20,50,90,.36)}
+.slip::before{content:"";position:absolute;left:50%;top:-10px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffd9d0 0 9%,#f0543f 24%,#c72a19 62%,#8d1509);box-shadow:7px 9px 5px rgba(20,30,60,.34)}
+.slip h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:6px}
+.slip section+section{margin-top:44px;padding-top:38px;border-top:3px dashed var(--red)}
+.hint{font-size:16px;font-weight:600;color:#4b3350;margin:0}
+.q{margin-top:26px}
+.q.fresh{animation:drop .42s cubic-bezier(.3,1.2,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-12px)}}
+.q>label,.q legend{display:block;font-size:18px;line-height:1.35;font-weight:800;color:var(--plum)}
+.opt-tag{font-weight:600;font-size:15.5px;color:#5c4560;white-space:nowrap}
+.q .help{font-size:15.5px;line-height:1.45;color:#4b3350;margin:3px 0 0;font-weight:500}
+.q input[type=text],.q input[type=email],.q textarea{display:block;width:100%;margin-top:9px;padding:13px 14px;font:500 17px/1.5 Hanken,sans-serif;color:var(--deep);background:#fffefb;border:2px solid #7d6682;border-radius:12px}
+.q textarea{min-height:124px;resize:vertical;field-sizing:content;max-height:420px}
+.q input:focus-visible,.q textarea:focus-visible{outline:3px solid var(--plum);outline-offset:1px;border-color:var(--plum)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));column-gap:34px;margin-top:5px}
+.opt{position:relative;display:flex;align-items:center;gap:13px;min-height:50px;padding:8px 0;border-bottom:1.5px dashed rgba(58,15,63,.32);font-weight:600;line-height:1.3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opt i{position:relative;flex:none;width:22px;height:22px;border:2px solid var(--plum);border-radius:4px}
+.opt [type=radio]~i{border-radius:50%}
+.opt svg{position:absolute;left:-3px;top:-10px;width:32px;height:32px;fill:none;stroke:var(--red);stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round;clip-path:inset(-6px 100% -6px -6px);transition:clip-path .22s ease-out}
+.opt :checked~i svg{clip-path:inset(-6px)}
+.opt:has(:checked){font-weight:800}
+.opt:has(:focus-visible){outline:3px solid var(--plum);outline-offset:2px;border-radius:4px}
+.err{display:flex;gap:8px;margin:8px 0 0;font-weight:800;font-size:16px;color:#a31206}
+.err::before{content:"!";flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:#a31206;color:#fff;font-size:14px}
+.q.bad input[type=text],.q.bad input[type=email],.q.bad textarea{border-color:#a31206}
+.trap{position:absolute;left:-9999px}
+.send{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.send .btn{min-height:58px;padding-inline:34px;font-size:19px}
+.send p{flex:1 1 280px;margin:0;font-size:15.5px;line-height:1.45;font-weight:600;color:#4b3350}
+.fail{margin-top:24px;padding-top:20px;border-top:2px dashed var(--red);font-weight:600}
+.fail p,.done p{margin:0 0 14px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+.done{min-height:340px}
+.done h2{outline:0;margin-bottom:14px;padding-right:150px}
+.done ol{margin:0 0 24px;padding-left:1.3em;font-weight:600}.done li{padding:5px 0}.done li::marker{font-family:Bagel;color:var(--red)}
+.stamp{position:absolute;right:clamp(14px,5vw,54px);top:36px;font:400 27px/1 Bagel,sans-serif;letter-spacing:.05em;color:#d5281a;border:4px solid;border-radius:9px;padding:7px 13px 5px;transform:rotate(-11deg);opacity:.88;mix-blend-mode:multiply;animation:stamp .26s cubic-bezier(.5,0,.9,.6);-webkit-mask:url(/assets/rail/ink.webp) 0 0/210px;mask:url(/assets/rail/ink.webp) 0 0/210px}
+@keyframes stamp{from{transform:rotate(-5deg) scale(2.3);opacity:0}}
+.bill{margin:0 0 24px;padding:18px 0;border-block:2px dashed var(--red)}
+.bill dl{display:grid;grid-template-columns:1fr auto;gap:4px 20px;max-width:340px;margin:0 0 14px;font-weight:700}.bill dd{margin:0;text-align:right}
+.bill dl .tot{font:400 22px/1.4 Bagel,sans-serif;color:var(--plum)}
+
+footer{margin-top:74px;background:#43144a url(/assets/end/wall-plum.webp) 0 0/420px;color:#fff;text-align:center;padding:30px 0 34px;font-size:16px}
+footer p{margin:0 0 6px}footer a{font-weight:800;display:inline-block;padding:10px 4px}
+
+@media (max-width:860px){
+ header{padding-top:32px}
+ /* on a phone the tags lie on their side, strings to the left */
+ .rail{margin-top:24px;padding:0}.rail::before{display:none}
+ .tags{grid-template-columns:1fr;gap:13px;padding-right:7px}
+ .ctag{padding:0}.ctag::before{display:none}
+ .face{min-height:84px;text-align:left;padding:15px 62px 16px 60px;clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 calc(100% - 22px),0 22px)}
+ .face::before{left:31px;top:50%;margin-top:-12.5px}
+ .face b{font-size:23px}.face small{margin-top:3px}
+ .ctag:has(:checked){transform:translateX(7px)}
+ .inked{right:8px;bottom:auto;top:50%;margin-top:-24px;width:48px;height:48px}
+ .slip{margin-top:40px;padding-bottom:36px}
+ .done{padding-top:96px}.done h2{padding-right:0}
+}
+@media (max-width:620px){.nav-bar .btn.sm{font-size:13.5px;padding-inline:14px}.mark{font-size:19px;gap:8px}.mark svg{width:30px}.send .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.ctag,.inked,.opt svg{transition:none}.q.fresh,.stamp{animation:none}}
+@media (forced-colors:active){.face,.slip{border:1px solid}.opt :checked~i{background:Highlight}}
+</style>
+</head>
+<body>
+<a class="skip" href="#form">Skip to the form</a>
+<div class="nav-bar">
+ <nav class="wrap" aria-label="Main">
+  <a class="mark" href="/">
+   <svg viewBox="0 0 72 60" aria-hidden="true"><path d="M28 12a8 8 0 1 1 11 8c-3 1-3 3-3 7L7 46c-4 3-3 8 2 8h54c5 0 6-5 2-8L36 27" stroke-width="7"/></svg>
+   <span>Loud Hanger<small>by Devin Sohmer</small></span>
+  </a>
+  <a class="btn outline sm" href="/">← Main site</a>
+ </nav>
+</div>
+
+<main class="wrap">
+<form id="form" novalidate>
+ <header>
+  <h1 id="title">Tell me what you want built</h1>
+  <p>Pick a tag and the questions change to fit. It’s free to ask, and nothing gets built or charged until you say yes.</p>
+ </header>
+ <noscript><p><strong>This form needs JavaScript.</strong> You can email me instead at <a href="mailto:loudhanger@gmail.com">loudhanger@gmail.com</a>.</p></noscript>
+ <fieldset class="rail" aria-labelledby="title"><div class="tags" id="tags"></div></fieldset>
+
+ <div class="slip" id="slip" hidden>
+  <section aria-labelledby="h1st"><h2 id="h1st" aria-live="polite"></h2><p class="hint">Skip anything marked optional.</p><div id="path"></div></section>
+  <section aria-labelledby="h2nd"><h2 id="h2nd">About you</h2><div id="you"></div></section>
+  <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website_url" id="trap" tabindex="-1" autocomplete="off"></label></div>
+  <div class="send"><button class="btn" id="send" type="submit">Send it to Devin</button><p>Please never send passwords, bank details or ID. I only use your answers to reply to you and plan your project.</p></div>
+  <div class="fail" id="fail" role="alert" hidden></div>
+ </div>
+</form>
+<div class="slip done" id="done" hidden></div>
+</main>
+
+<footer><div class="wrap">
+ <p>Rather just talk? <a href="mailto:loudhanger@gmail.com">loudhanger@gmail.com</a></p>
+ <p>Loud Hanger by Devin Sohmer · San Antonio, Texas</p>
+</div></footer>
+
+<script type="module">
+import {CHOICES,COMMON,LIMIT,choiceOf,asked,check,summary} from './questions.js';
+const $=i=>document.getElementById(i),KEY='lh-start',MAIL='loudhanger@gmail.com';
+const TICK='<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15c2 2 4 5 6 9C15 14 20 7 28 2"/></svg>';
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+let choice=null,answers={};
+// Names this one form, so sending it twice by accident still counts once.
+let sendId=crypto.randomUUID?.();
+// Answers stay in this tab only, so a reload or a change of mind doesn't lose them.
+try{const s=JSON.parse(sessionStorage.getItem(KEY));if(s){answers=s.answers||{};sendId=s.sendId||sendId;choice=choiceOf(s.choice)||null}}catch{}
+const keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify({choice:choice?.id,answers,sendId}))}catch{}};
+
+CHOICES.forEach(c=>{
+ const input=el('input',{type:'radio',name:'choice',value:c.id});
+ const ink=el('span',{className:'inked',innerHTML:TICK});
+ const card=el('span',{className:'card'},el('span',{className:'face'},el('b',{textContent:c.label}),el('small',{textContent:c.note})),ink);
+ input.addEventListener('change',()=>{choice=c;keep();draw(true)});
+ $('tags').append(el('label',{className:'ctag'},input,card));
+});
+
+function field(q){
+ const id='q-'+q.id,box=el(q.options?'fieldset':'div',{className:'q'});box.dataset.q=q.id;
+ const title=el(q.options?'legend':'label',{textContent:q.label});
+ if(!q.options)title.htmlFor=id;
+ if(!q.required)title.append(' ',el('span',{className:'opt-tag',textContent:'(optional)'}));
+ box.append(title);
+ const notes=[];
+ if(q.help){box.append(el('p',{className:'help',id:id+'-help',textContent:q.help}));notes.push(id+'-help')}
+ if(q.options){
+  const many=q.type==='many',opts=el('div',{className:'opts'});
+  q.options.forEach(o=>{
+   const now=answers[q.id],input=el('input',{type:many?'checkbox':'radio',name:id,value:o,checked:many?Array.isArray(now)&&now.includes(o):now===o});
+   input.addEventListener('change',()=>{
+    answers[q.id]=many?[...opts.querySelectorAll(':checked')].map(x=>x.value):o;
+    settle(box);keep();if(choice.questions.some(x=>x.when?.id===q.id))draw();
+   });
+   opts.append(el('label',{className:'opt'},input,el('i',{innerHTML:TICK}),el('span',{textContent:o})));
+  });
+  box.append(opts);
+ }else{
+  const input=el(q.type==='long'?'textarea':'input',{id,value:typeof answers[q.id]==='string'?answers[q.id]:'',maxLength:LIMIT[q.type],required:!!q.required});
+  if(q.type!=='long')input.type=q.type==='email'?'email':'text';
+  if(q.autocomplete)input.autocomplete=q.autocomplete;
+  if(notes.length)input.setAttribute('aria-describedby',notes.join(' '));
+  input.addEventListener('input',()=>{answers[q.id]=input.value;settle(box);keep()});
+  box.append(input);
+ }
+ return box;
+}
+function settle(box){box.classList.remove('bad');box.querySelector('.err')?.remove();box.querySelectorAll('input,textarea').forEach(i=>i.removeAttribute('aria-invalid'))}
+function complain(id,msg){
+ const box=document.querySelector(`[data-q="${id}"]`);if(!box)return;settle(box);box.classList.add('bad');
+ const e=el('p',{className:'err',id:'q-'+id+'-err',textContent:msg});box.append(e);
+ box.querySelectorAll('input,textarea').forEach(i=>{i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',[i.getAttribute('aria-describedby'),e.id].filter(Boolean).join(' '))});
+}
+// Draws only what changed, so nobody loses their place when a follow-up question appears.
+function draw(fresh){
+ if(!choice)return;
+ document.querySelector(`[name=choice][value=${choice.id}]`).checked=true;
+ $('slip').hidden=false;
+ if($('h1st').textContent!==choice.heading)$('h1st').textContent=choice.heading;
+ const path=$('path');if(fresh)path.replaceChildren();
+ const want=asked(choice,answers).filter(q=>!COMMON.includes(q));
+ [...path.children].forEach(b=>{if(!want.some(q=>q.id===b.dataset.q))b.remove()});
+ want.forEach((q,i)=>{
+  const at=path.children[i];
+  if(at?.dataset.q===q.id)return;
+  const box=field(q);box.classList.add('fresh');path.insertBefore(box,at||null);
+ });
+}
+$('you').append(...COMMON.map(field));
+
+const asText=()=>summary(choice,check(choice,answers).clean);
+const byMail=()=>el('a',{className:'btn',href:`mailto:${MAIL}?subject=${encodeURIComponent('My form: '+choice.label)}&body=${encodeURIComponent(asText().slice(0,1500))}`,textContent:'Email my answers'});
+function copyBtn(){const b=el('button',{type:'button',className:'btn outline',textContent:'Copy my answers'}),t=asText();b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copying is blocked here'}setTimeout(()=>b.textContent='Copy my answers',2200)});return b}
+
+function thanks(r){
+ const d=$('done'),clean=check(choice,answers).clean,h=el('h2',{textContent:`Got it, ${clean.name.split(/\s+/)[0].slice(0,30)}. Thank you!`,tabIndex:-1});
+ d.replaceChildren(el('span',{className:'stamp',textContent:'Received'}),h);
+ d.querySelector('.stamp').setAttribute('aria-hidden','true');
+ if(!r.notified)d.append(el('p',{textContent:`Your answers are saved, but my email alert didn’t go out. To be safe, send me a quick copy at ${MAIL} too.`}),el('div',{className:'acts',style:'margin-bottom:22px'},byMail()));
+ const c=r.code;
+ if(c){
+  const box=el('div',{className:'bill'});
+  if(c.ok){const dl=el('dl');[['Total',c.total,'tot']].forEach(([k,v,cls=''])=>{if(v)dl.append(el('dt',{textContent:k,className:cls}),el('dd',{textContent:v,className:cls}))});box.append(dl)}
+  if(c.message)box.append(el('p',{textContent:c.message}));
+  d.append(box);
+ }
+ d.append(el('p',{textContent:'Here’s what happens next:'}),
+  el('ol',{},...[`I read it myself and email you back at ${clean.email}.`,'You get a plan and a price before any work starts.','Nothing is built or goes live until you say yes.'].map(t=>el('li',{textContent:t}))),
+  el('div',{className:'acts'},copyBtn(),el('a',{className:'btn outline',href:'/',textContent:'Back to the main site'})));
+ $('form').hidden=true;d.hidden=false;h.focus({preventScroll:true});scrollTo({top:0});
+ try{sessionStorage.removeItem(KEY)}catch{}
+}
+function failed(msg){
+ const f=$('fail');f.hidden=false;
+ f.replaceChildren(el('p',{textContent:msg}),el('div',{className:'acts'},byMail(),copyBtn()));
+}
+function showErrors(errors){
+ const ids=asked(choice,answers).map(q=>q.id).filter(id=>errors[id]);
+ ids.forEach(id=>complain(id,errors[id]));
+ const first=document.querySelector(`[data-q="${ids[0]}"]`);
+ if(first){first.querySelector('input,textarea').focus({preventScroll:true});first.scrollIntoView({block:'center'})}
+}
+$('form').addEventListener('submit',async e=>{
+ e.preventDefault();if(!choice||$('send').disabled)return;
+ $('fail').hidden=true;
+ const {clean,errors}=check(choice,answers);
+ if(Object.keys(errors).length){showErrors(errors);return}
+ const b=$('send');b.disabled=true;b.textContent='Sending…';
+ try{
+  const res=await fetch('/api/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({choice:choice.id,answers:clean,sendId,website_url:$('trap').value})});
+  const r=await res.json().catch(()=>({}));
+  if(r.ok)thanks(r);
+  else if(r.errors)showErrors(r.errors);
+  else failed(res.status===429?'That’s a few sends in a row. Wait a minute and try again, or email me.':'That didn’t go through. Your answers are still here. Try again, or send them by email.');
+ }catch{failed('I couldn’t reach the site. Your answers are still here. Check your connection and try again, or send them by email.')}
+ b.disabled=false;b.textContent='Send it to Devin';
+});
+// Links from the main page can arrive with a tag already picked: /start/?for=website
+const want=choiceOf(new URLSearchParams(location.search).get('for'));
+if(want)choice=want;
+draw(true);
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e88d83cd37b14ffa9d15481976065686"}'></script>
+</body>
+</html>
