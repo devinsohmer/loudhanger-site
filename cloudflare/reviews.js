@@ -7,6 +7,7 @@ const MAX = { customer: 80, project: 80, body: 1200, name: 60, brand: 80, url: 2
 const RELATIONS = {
   customer: "Confirmed customer",
   family: "Confirmed customer · Devin’s family",
+  family_free: "Free build for Devin’s family",
   test: "Free test build",
 };
 const MIN_PASSWORD = 16;
@@ -18,7 +19,7 @@ const TABLE = `CREATE TABLE IF NOT EXISTS reviews (
   token TEXT NOT NULL UNIQUE,
   customer TEXT NOT NULL,
   project TEXT NOT NULL DEFAULT '',
-  relation TEXT NOT NULL DEFAULT 'customer' CHECK (relation IN ('customer','family','test')),
+  relation TEXT NOT NULL DEFAULT 'customer' CHECK (relation IN ('customer','family','family_free','test')),
   status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','pending','approved','hidden')),
   stars INTEGER,
   body TEXT,
@@ -260,7 +261,7 @@ ${group("Waiting for your yes", "pending")}
 <form class="sheet" method="post"><h2>New customer link</h2>
 <div class="f"><label for="customer">Customer <span class="hint">Only you see this.</span></label><input type="text" id="customer" name="customer" required maxlength="${MAX.customer}"></div>
 <div class="f"><label for="project">What you built <span class="hint">Shown with the review, like “Author website”.</span></label><input type="text" id="project" name="project" maxlength="${MAX.project}"></div>
-<div class="f"><label for="relation">Who are they?</label><select id="relation" name="relation"><option value="customer">Paying customer</option><option value="family">Paying customer, and family</option><option value="test">Free test build</option></select></div>
+<div class="f"><label for="relation">Who are they?</label><select id="relation" name="relation"><option value="customer">Paying customer</option><option value="family">Paying customer, and family</option><option value="family_free">Family, and the job was free</option><option value="test">Free test build</option></select></div>
 <label class="pick f"><input type="checkbox" name="confirmed" value="1" required><span>I really did this job for them. They are not a Fiverr buyer.</span></label>
 <button class="btn" name="action" value="new">Make their link</button></form>
 ${group("Sent, no review yet", "open")}${group("On the site", "approved")}${group("Off the site", "hidden")}
