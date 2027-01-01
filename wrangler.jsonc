@@ -5,6 +5,8 @@
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
   "preview_urls": false,
+  // Loud Hanger's own database. Wrangler creates it on the first publish.
+  "d1_databases": [{ "binding": "DB", "database_name": "loudhanger" }],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

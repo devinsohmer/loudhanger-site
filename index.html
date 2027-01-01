@@ -708,6 +708,20 @@ footer .mail{font-size:22px;padding:21px 54px 25px;margin-bottom:14px;background
  .stack-tiles{grid-template-columns:repeat(2,1fr)}
  section{padding:52px 0}
 }
+/* Reviews: hang tags on the sky wall. Stays hidden until there is an approved one. */
+.rev-sec{background:#8fd6ff url(assets/end/wall-sky.webp) 0 0/420px;padding:62px 0 40px;color:var(--plum-deep);overflow:hidden}
+.rev-sec h2{font-size:clamp(32px,4.2vw,52px);color:var(--plum)}
+.rev-sec .lead{font-size:19px;margin-top:8px}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),400px));gap:24px 64px;justify-content:center;align-items:start;margin-top:36px;isolation:isolate}
+.rev{position:relative;container-type:inline-size;margin:0 20px 30px 8px}
+.rev::before{content:"";position:absolute;z-index:-1;inset:0 -13cqw -15cqw -7cqw;border:1px solid transparent;border-image:url(assets/box/tag-marigold.webp) 26.19% 0 16.67% 0 fill/55cqw 0 35cqw 0 stretch;pointer-events:none}
+.rev-in{padding:54cqw 7cqw 9cqw}
+.rev-label{font-size:16px;font-weight:800;line-height:1.35;color:var(--plum-deep)}
+.rev-stars{font-size:27px;line-height:1.3;letter-spacing:2px;color:#b31c10}
+.rev blockquote{font-size:18px;font-weight:600;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;margin:6px 0 16px}
+.rev figcaption{border-top:2px dashed rgba(58,15,63,.4);padding-top:12px;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.rev figcaption b{display:block;font:400 23px/1.15 Bagel,sans-serif;color:var(--plum)}
+.rev figcaption a{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
 </style>
 </head>
 <body>
@@ -1010,6 +1024,13 @@ footer .mail{font-size:22px;padding:21px 54px 25px;margin-bottom:14px;background
  <a class="btn" href="mailto:loudhanger@gmail.com?subject=Full%20System%20inquiry&amp;body=Hi%20Devin%2C%0A%0AHere%E2%80%99s%20my%20shop%20or%20idea%3A%20">Ask about The Full System</a>
 </div></section>
 
+<!-- Reviews: approved ones only, from confirmed customers (cloudflare/reviews.js) -->
+<section class="rev-sec" id="reviews" hidden><div class="wrap">
+ <h2>What customers say</h2>
+ <p class="lead">Only people I’ve built for can leave one of these.</p>
+ <div class="rev-grid" id="revGrid"></div>
+</div></section>
+
 <!-- FAQ -->
 <section class="faq-sec" id="questions"><div class="wrap faq-grid">
  <h2>Questions shop owners ask</h2>
@@ -1263,6 +1284,19 @@ $('copy').addEventListener('click',async e=>{
  setTimeout(()=>b.textContent='Copy email address',2500);
 });
 }
+/* Reviews: show the section only when the site has approved ones. */
+fetch('/api/reviews').then(r=>r.ok?r.json():[]).then(list=>{
+ if(!list.length)return;
+ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
+ document.getElementById('revGrid').append(...list.map(r=>{
+  const card=el('figure','rev'),box=el('div','rev-in'),stars=el('p','rev-stars','★'.repeat(r.stars)+'☆'.repeat(5-r.stars)),by=el('figcaption');
+  stars.setAttribute('role','img');stars.setAttribute('aria-label',r.stars+' out of 5 stars');
+  by.append(el('b','',r.name));
+  const about=[r.brand,r.project].filter(Boolean).join(' · ');if(about)by.append(el('span','',about));
+  if(r.url){const a=el('a','','Visit their site');a.href=r.url;a.target='_blank';a.rel='noopener nofollow ugc';by.append(el('br'),a)}
+  box.append(el('p','rev-label',r.label),stars,el('blockquote','',r.body),by);card.append(box);return card}));
+ document.getElementById('reviews').hidden=false;
+}).catch(e=>console.warn('Reviews stay hidden:',e.message));
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e88d83cd37b14ffa9d15481976065686"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
