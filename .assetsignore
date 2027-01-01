@@ -12,3 +12,7 @@ wrangler.jsonc
 CNAME
 *.md
 rail-src
+.agents
+.claude
+.impeccable
+.gitattributes
