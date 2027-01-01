@@ -5,13 +5,17 @@
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
   "preview_urls": false,
-  // Loud Hanger's own database. Wrangler creates it on the first publish.
-  "d1_databases": [{ "binding": "DB", "database_name": "loudhanger" }],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    // Only videos run code. Everything else is plain, unmetered file hosting.
-    "run_worker_first": ["/social/*.mp4"]
-  }
+    // Only videos and the form run code. Everything else is plain, unmetered file hosting.
+    "run_worker_first": ["/social/*.mp4", "/api/*"]
+  },
+  // Form answers and reviews. No id on purpose: the first publish creates the database and keeps it linked.
+  "d1_databases": [{ "binding": "DB", "database_name": "loudhanger" }],
+  // Emails Devin when a form or review comes in.
+  "send_email": [{ "name": "EMAIL" }],
+  // At most 5 form sends a minute from one address.
+  "ratelimits": [{ "name": "START_LIMIT", "namespace_id": "7301", "simple": { "limit": 5, "period": 60 } }]
 }

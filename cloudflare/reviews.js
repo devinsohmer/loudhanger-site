@@ -3,6 +3,8 @@
 //   /desk            Devin's page: make links, approve or hide reviews (secret DESK_PASSWORD)
 //   /api/reviews     approved reviews only, read by the home page
 
+import { notify } from "./notify.js";
+
 const MAX = { customer: 80, project: 80, body: 1200, name: 60, brand: 80, url: 200, note: 1200 };
 const RELATIONS = {
   customer: "Confirmed customer",
@@ -173,10 +175,14 @@ async function review(request, env, token) {
   if (error) return formPage(row, v, error);
 
   // "status = 'open'" makes the link work once, even if the button is tapped twice.
-  await env.DB.prepare(
+  const { meta } = await env.DB.prepare(
     `UPDATE reviews SET stars=?, body=?, name=?, brand=?, url=?, permission=?, note=?, status='pending',
      submitted_at=datetime('now') WHERE id=? AND status='open'`
   ).bind(v.stars, v.body, v.name, v.brand, url, v.permission, v.note, row.id).run();
+  if (meta.changes) {
+    const desk = `${new URL(request.url).origin}/desk`;
+    await notify(env, `New review: ${row.customer}`, `${row.customer} left ${v.stars} out of 5 stars.\n\nRead it and decide if it goes on the site:\n${desk}`);
+  }
   return thanks();
 }
 

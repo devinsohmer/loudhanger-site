@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loud Hanger by Devin Sohmer — Creator Shop &amp; Merch Setup</title>
-<meta name="description" content="Loud Hanger by Devin Sohmer sets up Fourthwall and Shopify creator shops with weekly AI post drafts on free-tier tools you own. Packages from $349 one time.">
+<title>Loud Hanger by Devin Sohmer — Creator Shops &amp; Websites</title>
+<meta name="description" content="Loud Hanger by Devin Sohmer builds Fourthwall and Shopify shops, and websites for authors, bands, local businesses and more, in accounts you own. From $349 one time.">
 <meta name="author" content="Devin Sohmer">
 <link rel="canonical" href="https://loudhanger.com/">
 <meta name="theme-color" content="#ffc21a">
@@ -12,14 +12,14 @@
 <meta property="og:url" content="https://loudhanger.com/">
 <meta property="og:site_name" content="Loud Hanger by Devin Sohmer">
 <meta property="og:title" content="Own your shop. Ditch the monthly tool bill.">
-<meta property="og:description" content="Creator shops and small product brands built on low-cost, free-tier tools you own—no paid schedulers, no servers. Works with Claude or Google Antigravity.">
+<meta property="og:description" content="Creator shops, and websites for whatever you need, built on low-cost, free-tier tools in accounts you own.">
 <meta property="og:image" content="https://loudhanger.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Loud Hanger by Devin Sohmer — Own your shop. Ditch the monthly tool bill. Cartoon merch hanging on a yellow rail.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Loud Hanger by Devin Sohmer — Creator Shop &amp; Merch Setup">
-<meta name="twitter:description" content="Fourthwall and Shopify creator shops with weekly AI post drafts on free-tier tools you own. Packages from $349 one time.">
+<meta name="twitter:title" content="Loud Hanger by Devin Sohmer — Creator Shops &amp; Websites">
+<meta name="twitter:description" content="Fourthwall and Shopify shops, and websites for whatever you need, in accounts you own. From $349 one time.">
 <meta name="twitter:image" content="https://loudhanger.com/og.png">
 <meta name="twitter:image:alt" content="Loud Hanger by Devin Sohmer — Own your shop. Ditch the monthly tool bill. Cartoon merch hanging on a yellow rail.">
 <script type="application/ld+json">
@@ -32,7 +32,7 @@
       "url": "https://loudhanger.com/",
       "email": "mailto:loudhanger@gmail.com",
       "image": "https://loudhanger.com/og.png",
-      "description": "Loud Hanger by Devin Sohmer sets up Fourthwall and Shopify creator shops with weekly AI post drafts on free-tier tools you own.",
+      "description": "Loud Hanger by Devin Sohmer builds Fourthwall and Shopify creator shops with weekly AI post drafts, and websites for authors, artists, bands, local businesses and more, in accounts you own.",
       "founder": {
         "@type": "Person",
         "name": "Devin Sohmer"
@@ -50,7 +50,7 @@
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Shop Setup Packages",
+        "name": "Shop and Website Packages",
         "itemListElement": [
           {
             "@type": "Offer",
@@ -64,6 +64,13 @@
             "name": "Shop Launch",
             "description": "Full Fourthwall or Shopify + Printful shop setup with up to 10 products, domain, welcome email, and weekly AI drafts.",
             "price": "595",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Website",
+            "description": "A custom website of about five pages for an author, artist, band, local business, event or anything else, with your domain connected.",
+            "price": "749",
             "priceCurrency": "USD"
           },
           {
@@ -104,6 +111,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Not for a client yet. I’ve built a practice store on Shopify with Printful, and a practice order went through to Printful with the right products and sizes. My own shop and its weekly drafts run on Fourthwall. The drafts and order alerts passed their tests on a practice Shopify store too, and we test them again on yours before handoff."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you build a website that isn’t a shop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Authors, artists, bands, local businesses, events, or something I haven’t thought of. You tell me what it’s for, and it gets designed around that. A standard site is about five pages. Bigger or more interactive ones get a custom quote before any work starts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Have you built websites before?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not for a client yet. I built the one you’re on now, with AI doing a lot of the heavy lifting and me checking and steering all of it. That’s also why it doesn’t cost agency money."
           }
         },
         {
@@ -582,7 +605,10 @@ section{padding:72px 0}
 .tag{position:relative;container-type:inline-size;display:flex;flex-direction:column;padding:100px 38px 34px;transform-origin:50% -80px;scroll-margin-top:170px}
 .tag::before{content:"";position:absolute;z-index:-1;inset:-25cqw -13cqw -15cqw -7cqw;border:1px solid transparent;border-image:url(assets/box/tag-sky.webp) 26.19% 0 16.67% 0 fill/55cqw 0 35cqw 0 stretch;pointer-events:none}
 .tag.featured::before{border-image-source:url(assets/box/tag-marigold.webp)}
+.tag.site::before{border-image-source:url(assets/box/tag-pink.webp)}.tag.site .tag-badge{background:var(--marigold)}
 .tags{isolation:isolate}
+/* Starter with Website under it on the left, the taller Shop Launch on the right */
+@media (min-width:761px){.tags{grid-template-rows:auto 1fr}#pkgLaunch{grid-column:2;grid-row:1/3}#pkgSite{margin-top:130px}}
 .tag-art{display:block;position:absolute;top:84px;right:14px;width:52%;height:auto}
 .tag h3{font-size:clamp(34px,3.4vw,42px);color:var(--plum);max-width:48%}
 .tag .tag-sub{text-align:left;font-size:17px;font-weight:700;line-height:1.35;color:var(--plum-deep);margin:6px 0 0;max-width:46%}
@@ -740,7 +766,7 @@ footer .mail{font-size:22px;padding:21px 54px 25px;margin-bottom:14px;background
    <a href="#how">How it works</a>
    <a href="#price">Pricing</a>
    <a href="#questions">FAQ</a>
-   <a class="btn sm" href="#contact">Start here</a>
+   <a class="btn sm" href="start/">Start here</a>
   </div>
  </nav>
  <div id="scrollBar" aria-hidden="true"></div>
@@ -751,7 +777,7 @@ footer .mail{font-size:22px;padding:21px 54px 25px;margin-bottom:14px;background
   <picture class="rail-poster"><source media="(min-width:860px)" srcset="assets/rail/poster-wide.webp"><img src="assets/rail/poster-phone.webp" alt="A clothes rail against a marigold wall, holding a white tee with a pink bus, a pink hoodie, a blue tote, a striped towel and red socks on plum hangers." fetchpriority="high" decoding="async"></picture>
   <canvas class="rail-canvas" id="railCanvas" aria-hidden="true"></canvas>
   <div class="hero-title wrap">
-   <span class="hero-pill"><span class="live-dot" aria-hidden="true"></span>Creator Shops · Fourthwall &amp; Shopify</span>
+   <span class="hero-pill"><span class="live-dot" aria-hidden="true"></span>Creator Shops · Websites for Anything</span>
    <h1>Own your shop.<br><span>Ditch the monthly tool bill.</span></h1>
   </div>
   <div class="rack-row">
@@ -798,10 +824,10 @@ footer .mail{font-size:22px;padding:21px 54px 25px;margin-bottom:14px;background
   <div class="wrap">
    <div class="hero-grid">
     <div class="hero-copy">
-     <p>Complete setups for <strong>creator shops and small product brands</strong>—apparel, totes, mugs, prints, digital goods, and more. Your storefront, site, daily posting queue, email, and community run on <strong>free-tier tools inside accounts you own</strong>. You just cover your AI sub (~$20/mo) and optional extras.</p>
+     <p>Complete setups for <strong>creator shops and small product brands</strong>—apparel, totes, mugs, prints, digital goods, and more. Plus <strong>websites for anything else</strong>: your book, your band, your local business. Your storefront, site, daily posting queue, email, and community run on <strong>free-tier tools inside accounts you own</strong>. You just cover your AI sub (~$20/mo) and optional extras.</p>
      <div class="acts">
-      <a class="btn marigold" href="https://docs.google.com/forms/d/e/1FAIpQLSceKuU1m_oNP030EcJLfBuueNFHYHQvjYsvNN2gL9vtBBtI1Q/viewform" target="_blank" rel="noopener noreferrer">Start the 2-minute shop form</a>
-      <a class="btn outline-light" href="mailto:loudhanger@gmail.com?subject=Hi%20from%20a%20shop%20owner&amp;body=Hi%20Devin%2C%0A%0AHere%E2%80%99s%20my%20shop%3A%20">Email Devin</a>
+      <a class="btn marigold" href="start/">Tell me what you want built</a>
+      <a class="btn outline-light" href="mailto:loudhanger@gmail.com?subject=Hi%20Devin&amp;body=Hi%20Devin%2C%0A%0AHere%E2%80%99s%20my%20shop%20or%20idea%3A%20">Email Devin</a>
       <a class="btn plain" style="color:#fff" href="#price">See packages, from $349</a>
      </div>
     </div>
@@ -913,11 +939,11 @@ footer .mail{font-size:22px;padding:21px 54px 25px;margin-bottom:14px;background
  <div class="bench">
  <div class="bench-pic" id="benchPic" aria-hidden="true"><img src="assets/make/step1.webp" width="1140" height="855" alt="" loading="lazy" decoding="async" class=on><img src="assets/make/step2.webp" width="1140" height="855" alt="" loading="lazy" decoding="async"><img src="assets/make/step3.webp" width="1140" height="855" alt="" loading="lazy" decoding="async"><img src="assets/make/step4.webp" width="1140" height="855" alt="" loading="lazy" decoding="async"></div>
  <div class="step-detail" id="stepDetail" aria-live="polite">
-  <div><h3>What you do</h3><p id="stepYou">Share a link to your shop or finished artwork, tell me how your brand talks, where you post, and anything off-limits.</p></div>
-  <div><h3>What Devin does</h3><p id="stepMe">Recommends Fourthwall vs. Shopify, confirms what fits your budget, and maps out the exact free-tier setup for your call.</p></div>
+  <div><h3>What you do</h3><p id="stepYou">Tell me what you want built. Share links to your shop, artwork, books or music, how you want it to feel, and anything off-limits.</p></div>
+  <div><h3>What Devin does</h3><p id="stepMe">Recommends Fourthwall, Shopify or a website, confirms what fits your budget, and maps out the exact free-tier setup for your call.</p></div>
  </div>
  </div>
- <p class="time-note">Starter takes about a week. Shop Launch takes about two.</p>
+ <p class="time-note">Starter takes about a week. Shop Launch takes about two. For a website, you get a date before we start.</p>
 </div></section>
 
 <!-- Pricing & Package Comparison -->
@@ -930,13 +956,18 @@ footer .mail{font-size:22px;padding:21px 54px 25px;margin-bottom:14px;background
  <div class="matcher" aria-label="Package matcher">
   <p class="matcher-head">Not sure which fits? Tap two answers:</p>
   <div class="matcher-grid">
-   <div><fieldset><legend>1. Where is your shop right now?</legend><div class="m-opts">
+   <div><fieldset><legend>1. Where are you starting from?</legend><div class="m-opts">
     <button class="m-btn" type="button" data-q="shop" data-v="have" aria-pressed="true"><span class="pill-box" aria-hidden="true"></span><span>I already have a shop</span><svg class="pen pen-tick" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15c2 2 4 5 6 9C15 14 20 7 28 2"/></svg></button>
     <button class="m-btn" type="button" data-q="shop" data-v="need" aria-pressed="false"><span class="pill-box" aria-hidden="true"></span><span>I have artwork, need a shop</span><svg class="pen pen-tick" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15c2 2 4 5 6 9C15 14 20 7 28 2"/></svg></button>
+    <button class="m-btn" type="button" data-q="shop" data-v="site" aria-pressed="false"><span class="pill-box" aria-hidden="true"></span><span>I want a website, not a shop</span><svg class="pen pen-tick" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15c2 2 4 5 6 9C15 14 20 7 28 2"/></svg></button>
    </div></fieldset></div>
-   <div><fieldset><legend>2. How much do you want set up?</legend><div class="m-opts">
+   <div><fieldset id="askScope"><legend>2. How much do you want set up?</legend><div class="m-opts">
     <button class="m-btn" type="button" data-q="scope" data-v="drafts" aria-pressed="true"><span class="pill-box" aria-hidden="true"></span><span>Weekly AI drafts I post myself</span><svg class="pen pen-tick" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15c2 2 4 5 6 9C15 14 20 7 28 2"/></svg></button>
     <button class="m-btn" type="button" data-q="scope" data-v="full" aria-pressed="false"><span class="pill-box" aria-hidden="true"></span><span>Full daily approved queue + site + Discord</span><svg class="pen pen-tick" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15c2 2 4 5 6 9C15 14 20 7 28 2"/></svg></button>
+   </div></fieldset>
+   <fieldset id="askSize" hidden><legend>2. How big is it?</legend><div class="m-opts">
+    <button class="m-btn" type="button" data-q="size" data-v="std" aria-pressed="true"><span class="pill-box" aria-hidden="true"></span><span>A standard site, about five pages</span><svg class="pen pen-tick" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15c2 2 4 5 6 9C15 14 20 7 28 2"/></svg></button>
+    <button class="m-btn" type="button" data-q="size" data-v="big" aria-pressed="false"><span class="pill-box" aria-hidden="true"></span><span>Something big and interactive</span><svg class="pen pen-tick" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15c2 2 4 5 6 9C15 14 20 7 28 2"/></svg></button>
    </div></fieldset></div>
   </div>
   <div class="matcher-out" id="matcherOut" aria-live="polite">
@@ -961,7 +992,7 @@ footer .mail{font-size:22px;padding:21px 54px 25px;margin-bottom:14px;background
     <li>One round of tweaks</li>
    </ul>
    <div class="tag-acts">
-    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSceKuU1m_oNP030EcJLfBuueNFHYHQvjYsvNN2gL9vtBBtI1Q/viewform" target="_blank" rel="noopener noreferrer">Start with Starter</a>
+    <a class="btn" href="start/?for=existing">Start with Starter</a>
     <a class="plain" href="mailto:loudhanger@gmail.com?subject=Starter%20package%20inquiry&amp;body=Hi%20Devin%2C%0A%0AHere%E2%80%99s%20my%20shop%3A%20">Or email me</a>
    </div>
   </div>
@@ -987,14 +1018,36 @@ footer .mail{font-size:22px;padding:21px 54px 25px;margin-bottom:14px;background
     <li>Two rounds of tweaks and 14 days of free fixes</li>
    </ul>
    <div class="tag-acts">
-    <a class="btn marigold" href="https://docs.google.com/forms/d/e/1FAIpQLSceKuU1m_oNP030EcJLfBuueNFHYHQvjYsvNN2gL9vtBBtI1Q/viewform" target="_blank" rel="noopener noreferrer">Start with Shop Launch</a>
+    <a class="btn marigold" href="start/">Start with Shop Launch</a>
     <a class="plain" href="mailto:loudhanger@gmail.com?subject=Shop%20Launch%20inquiry&amp;body=Hi%20Devin%2C%0A%0AHere%E2%80%99s%20my%20shop%3A%20">Or email me</a>
+   </div>
+  </div>
+
+  <div class="tag site" id="pkgSite">
+   <img class="tag-art" src="assets/box/site.svg" width="560" height="440" alt="" loading="lazy" decoding="async">
+   <span class="match-pill">Best fit for you</span>
+   <span class="tag-badge">First 3 · Save $451</span>
+   <h3>Website</h3>
+   <p class="tag-sub">You need a site, not a shop</p>
+   <p class="cost">$749</p>
+   <p class="tag-term">One time, for the first three customers. Then $1,200.</p>
+   <ul>
+    <li>About five pages for your book, band, business, event or idea</li>
+    <li>Your own artwork, photos, videos and audio worked in</li>
+    <li>Links to wherever you already sell, like Amazon or Etsy</li>
+    <li>Made for phones first, and good on a big screen too</li>
+    <li>Your domain connected, in accounts you own</li>
+    <li>Want it big and interactive, like this site? That’s a custom quote, from $1,500</li>
+   </ul>
+   <div class="tag-acts">
+    <a class="btn" href="start/?for=website">Start with Website</a>
+    <a class="plain" href="mailto:loudhanger@gmail.com?subject=Website%20inquiry&amp;body=Hi%20Devin%2C%0A%0AHere%E2%80%99s%20my%20idea%3A%20">Or email me</a>
    </div>
   </div>
  </div>
 
  <div class="extra">
-  <div><h3>What you pay for yourself</h3><p><strong>Low-cost ongoing stack:</strong> the store, posting, email, and community tools run on free tiers—Fourthwall ($0/mo; card fees + base cost only—optional Shopify starts at $29–$39/mo + Printful per item), GitHub Pages &amp; Actions, Buffer Free, Klaviyo Free or Kit Free, and Discord. You cover your own AI subscription (~$20/mo for Claude or Google Antigravity), plus an optional custom domain (~$10–$20/yr). Voiceovers and short videos run on free AI tools, so there is no paid voice subscription. <em>Eligible students may be able to get a Google AI student discount to lower AI costs even further—check Google’s current eligibility and terms.</em></p><p>Free-tier limits as of December 2026; third parties can change pricing.</p></div>
+  <div><h3>What you pay for yourself</h3><p><strong>Low-cost ongoing stack:</strong> the store, posting, email, and community tools run on free tiers—Fourthwall ($0/mo; card fees + base cost only—optional Shopify starts at $29–$39/mo + Printful per item), GitHub Pages &amp; Actions, Buffer Free, Klaviyo Free or Kit Free, and Discord. You cover your own AI subscription (~$20/mo for Claude or Google Antigravity), plus an optional custom domain (~$10–$20/yr). A website on its own doesn’t need an AI subscription. Voiceovers and short videos run on free AI tools, so there is no paid voice subscription. <em>Eligible students may be able to get a Google AI student discount to lower AI costs even further—check Google’s current eligibility and terms.</em></p><p>Free-tier limits as of December 2026; third parties can change pricing.</p></div>
   <div><h3>Care plan, $175 a month</h3><p>Optional, after your first month. I check every run, fix what breaks, make up to two small changes and send you a status note.</p></div>
   <div><h3>Welcome email for Starter</h3><p>Included in Shop Launch. You can add it to Starter using your own free Klaviyo or Kit account. Ask me for a price.</p></div>
  </div>
@@ -1033,10 +1086,12 @@ footer .mail{font-size:22px;padding:21px 54px 25px;margin-bottom:14px;background
 
 <!-- FAQ -->
 <section class="faq-sec" id="questions"><div class="wrap faq-grid">
- <h2>Questions shop owners ask</h2>
+ <h2>Questions people ask</h2>
  <div class="faq-list">
   <details><summary>Should I pick Shopify or Fourthwall?</summary><p>Fourthwall is simpler, and you can start free. Shopify gives you more control and more apps, but it has a monthly cost. Tell me what you sell and I’ll suggest one on the call.</p></details>
   <details><summary>Have you built on Shopify before?</summary><p>Not for a client yet. I’ve built a practice store on Shopify with Printful, and a practice order went through to Printful with the right products and sizes. My own shop and its weekly drafts run on Fourthwall. The drafts and order alerts passed their tests on a practice Shopify store too, and we test them again on yours before handoff.</p></details>
+  <details><summary>Can you build a website that isn’t a shop?</summary><p>Yes. Authors, artists, bands, local businesses, events, or something I haven’t thought of. You tell me what it’s for, and it gets designed around that. A standard site is about five pages. Bigger or more interactive ones get a custom quote before any work starts.</p></details>
+  <details><summary>Have you built websites before?</summary><p>Not for a client yet. I built the one you’re on now, with AI doing a lot of the heavy lifting and me checking and steering all of it. That’s also why it doesn’t cost agency money.</p></details>
   <details><summary>What if my shop is somewhere else?</summary><p>Starter may still work if your store can export a product feed. We’ll check on the call, before you pay for anything.</p></details>
   <details><summary>Do you make the artwork?</summary><p>Not in Starter or Shop Launch. For those, send finished artwork that you have the rights to use, and I’ll put it on the products. The full setup can include product design.</p></details>
   <details><summary>How many products do I need?</summary><p>At least five for the weekly drafts. They rotate through your shop each week, and below that there’s nothing to rotate.</p></details>
@@ -1052,12 +1107,12 @@ footer .mail{font-size:22px;padding:21px 54px 25px;margin-bottom:14px;background
 
 <footer id="contact"><div class="wrap">
  <div class="shop-sign" id="shopSign"><img src="assets/end/sign.webp" width="1105" height="652" alt="" loading="lazy" decoding="async"><h2>Come say hi</h2></div>
- <p class="lead">I’d love to see what you make. Fill out the quick shop form or email me a link to your shop or a few of your designs, and if you’d like to talk it through, we can set up a free 20-minute call.</p>
+ <p class="lead">I’d love to see what you make. Fill out the form, or email me a link to your shop, your work or your idea, and if you’d like to talk it through, we can set up a free 20-minute call.</p>
  <div class="acts">
-  <a class="btn marigold" href="https://docs.google.com/forms/d/e/1FAIpQLSceKuU1m_oNP030EcJLfBuueNFHYHQvjYsvNN2gL9vtBBtI1Q/viewform" target="_blank" rel="noopener noreferrer">Start the 2-minute shop form</a>
+  <a class="btn marigold" href="start/">Tell me what you want built</a>
   <button class="btn outline-light" type="button" id="copy">Copy email address</button>
  </div>
- <a class="mail sewn" href="mailto:loudhanger@gmail.com?subject=Hi%20from%20a%20shop%20owner&amp;body=Hi%20Devin%2C%0A%0AHere%E2%80%99s%20my%20shop%3A%20">loudhanger@gmail.com</a>
+ <a class="mail sewn" href="mailto:loudhanger@gmail.com?subject=Hi%20Devin&amp;body=Hi%20Devin%2C%0A%0AHere%E2%80%99s%20my%20shop%20or%20idea%3A%20">loudhanger@gmail.com</a>
  <div class="socials" aria-label="Social profiles">
   <a class="sewn" href="https://www.instagram.com/loudhanger/" target="_blank" rel="noopener noreferrer">Instagram @loudhanger</a>
   <a class="sewn" href="https://www.tiktok.com/@loud.hanger" target="_blank" rel="noopener noreferrer">TikTok @loud.hanger</a>
@@ -1189,9 +1244,9 @@ if('IntersectionObserver' in window&&!still.matches){fit.classList.add('shut');c
 ['play','focus','pointerdown'].forEach(n=>vid.addEventListener(n,open))}
 
 const stepData=[
- {you:'Share a link to your shop or finished artwork, tell me how your brand talks, where you post, and anything off-limits.',me:'Recommends Fourthwall vs. Shopify, confirms what fits your budget, and maps out the exact free-tier setup for your call.'},
- {you:'Invite me as a collaborator and connect your own apps while I guide you. I never need your passwords.',me:'Builds your storefront, collections, products, free-tier workflows, and AI prompt workspace inside accounts you own.'},
- {you:'Look over the shop, check sizes/facts, and review your first batch of drafts—then tell me what to tweak.',me:'Fixes anything off-tone or inaccurate, runs test orders/alerts (on Shopify or Discord), and double-checks every channel.'},
+ {you:'Tell me what you want built. Share links to your shop, artwork, books or music, how you want it to feel, and anything off-limits.',me:'Recommends Fourthwall, Shopify or a website, confirms what fits your budget, and maps out the exact free-tier setup for your call.'},
+ {you:'Invite me as a collaborator and connect your own apps while I guide you. I never need your passwords.',me:'Builds your website, or your storefront, collections, products, free-tier workflows, and AI prompt workspace inside accounts you own.'},
+ {you:'Look over the site or shop, check every fact and size, and review your first drafts if you’re getting them. Then tell me what to tweak.',me:'Fixes anything off-tone or inaccurate, runs test orders/alerts (on Shopify or Discord), and double-checks every channel.'},
  {you:'Watch the short walkthrough, keep your one-page guide, and approve drafts whenever you’re ready to post.',me:'Hands over full ownership of every account, repo, and guide. Optional Care Plan ($175/mo) is available after month one.'}
 ];
 const stepBtns=[...document.querySelectorAll('.step-btn')];
@@ -1203,12 +1258,19 @@ stepBtns.forEach((b,i)=>b.addEventListener('click',()=>{
  b.parentElement.style.setProperty('--i',i);
 }));
 
-const mState={shop:'have',scope:'drafts'};
+const mState={shop:'have',scope:'drafts',size:'std'};
 const mBtns=[...document.querySelectorAll('.m-btn')];
 function updateMatch(){
- const s=$('pkgStarter'),l=$('pkgLaunch');
- s.classList.remove('matched');l.classList.remove('matched');
- if(mState.scope==='full'){
+ const s=$('pkgStarter'),l=$('pkgLaunch'),w=$('pkgSite'),site=mState.shop==='site';
+ $('askScope').hidden=site;$('askSize').hidden=!site;
+ s.classList.remove('matched');l.classList.remove('matched');w.classList.toggle('matched',site);
+ if(site){
+  const big=mState.size==='big';
+  $('matchTitle').textContent=big?'Best fit: a custom website (quote, from $1,500)':'Best fit: Website ($749 one time)';
+  $('matchReason').textContent=big?'Something like this site, with things to play with. Tell me the idea and I’ll price it before any work starts.':'About five pages, designed around your book, band, business or idea.';
+  $('matchLink').href=big?'start/?for=website':'#pkgSite';
+  $('matchLink').textContent=big?'Tell me the idea':'Jump to Website ↓';
+ }else if(mState.scope==='full'){
   $('matchTitle').textContent='Best fit: The Full System (Custom quote)';
   $('matchReason').textContent='You want the complete brand-in-a-box: GitHub Actions 7-channel queue, Buffer Free, website, Discord bot, and email flow.';
   $('matchLink').href='#more';
