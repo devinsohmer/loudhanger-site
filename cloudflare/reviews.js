@@ -1,9 +1,10 @@
 // Reviews from confirmed customers.
-//   /review/<token>  the form, reachable only with a link Devin made for that customer
+//   /review/<token>  the form, reachable with a link Devin made for that customer, or by signing in (signin.js)
 //   /desk            Devin's page: make links, approve or hide reviews (secret DESK_PASSWORD)
 //   /api/reviews     approved reviews only, read by the home page
 
 import { notify } from "./notify.js";
+import { makeTables, saveEmail } from "./signin.js";
 
 const MAX = { customer: 80, project: 80, body: 1200, name: 60, brand: 80, url: 200, note: 1200 };
 const RELATIONS = {
@@ -35,7 +36,7 @@ const TABLE = `CREATE TABLE IF NOT EXISTS reviews (
   approved_at TEXT
 )`;
 
-const esc = (s) =>
+export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const field = (form, key) =>
   String(form.get(key) ?? "").replace(/\r\n/g, "\n").trim().slice(0, MAX[key]);
@@ -82,7 +83,7 @@ p{margin:0 0 14px}
 label,legend{display:block;font-weight:800;margin:0 0 6px;padding:0}
 .hint{display:block;font-weight:500;font-size:15.5px;color:#5c4560}
 .f{margin:0 0 24px}fieldset{border:0;padding:0;min-width:0}
-input[type=text],textarea,select{width:100%;min-height:50px;padding:12px 14px;border:2px solid #3a0f3f;border-radius:12px;background:#fff;color:#230727;font:500 17px/1.45 Hanken,sans-serif}
+input[type=text],input[type=email],textarea,select{width:100%;min-height:50px;padding:12px 14px;border:2px solid #3a0f3f;border-radius:12px;background:#fff;color:#230727;font:500 17px/1.45 Hanken,sans-serif}
 textarea{min-height:150px;resize:vertical}
 .pick{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:9px 0;font-weight:600}
 .pick input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#3a0f3f}
@@ -100,7 +101,7 @@ textarea{min-height:150px;resize:vertical}
 .tagline{font-weight:800;color:#b51c0c}
 a{color:inherit}:focus-visible{outline:3px solid #d5281a;outline-offset:3px}`;
 
-function page(title, body, status = 200, extra = {}) {
+export function page(title, body, status = 200, extra = {}) {
   return new Response(
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)} · Loud Hanger</title><style>${CSS}</style></head><body><div class="bar"><div class="wrap"><a href="/">Loud Hanger</a></div></div><main class="wrap">${body}</main></body></html>`,
     {
@@ -119,7 +120,7 @@ function page(title, body, status = 200, extra = {}) {
   );
 }
 
-const sameOrigin = (request) => request.headers.get("Origin") === new URL(request.url).origin;
+export const sameOrigin = (request) => request.headers.get("Origin") === new URL(request.url).origin;
 const back = (path) => new Response(null, { status: 303, headers: { Location: path, "Cache-Control": "no-store" } });
 
 // ---------- the customer's form ----------
@@ -153,7 +154,7 @@ async function review(request, env, token) {
   const row = /^[a-f0-9]{32}$/.test(token) &&
     (await env.DB.prepare("SELECT * FROM reviews WHERE token = ?").bind(token).first());
   if (!row || (row.status === "hidden" && !row.submitted_at)) {
-    return page("Link not working", `<h1>This link isn’t working</h1><p>Reviews here come from confirmed customers, and each one gets a personal link. If you’re a customer, email <a href="mailto:loudhanger@gmail.com">loudhanger@gmail.com</a> and I’ll send you a new one.</p>`, 404);
+    return page("Link not working", `<h1>This link isn’t working</h1><p>Reviews here come from confirmed customers, and each one gets a personal link. If you’re a customer, <a href="/review">sign in with your email</a> instead, or write to <a href="mailto:loudhanger@gmail.com">loudhanger@gmail.com</a>.</p>`, 404);
   }
   const thanks = () => page("Thank you", `<h1>Thank you!</h1><p>Your review reached me. ${row.status === "open" ? "If you said it can be public, I’ll read it before it goes on the site." : ""}</p><p>Need to change something? Email <a href="mailto:loudhanger@gmail.com">loudhanger@gmail.com</a>.</p>`);
   if (row.status !== "open") return thanks();
@@ -210,7 +211,8 @@ function deskRow(row, origin) {
     const link = `${origin}/review/${row.token}`;
     return row.status === "hidden"
       ? `<div class="sheet">${head}<p>Link turned off.</p><div class="acts">${button("reopen", "Turn link back on", true)}</div></div>`
-      : `<div class="sheet">${head}<label for="l${row.id}">Their link <span class="hint">Send this only to them. It works once.</span></label><input type="text" id="l${row.id}" readonly value="${esc(link)}"><div class="acts">${button("hide", "Turn link off", true)}</div></div>`;
+      : `<div class="sheet">${head}<label for="l${row.id}">Their link <span class="hint">Send this only to them. It works once.</span></label><input type="text" id="l${row.id}" readonly value="${esc(link)}">
+<form method="post" style="margin-top:18px"><input type="hidden" name="id" value="${row.id}"><label for="e${row.id}">Their email <span class="hint">Lets them sign in at ${esc(origin.replace(/^https?:\/\//, ""))}/review without the link.</span></label><input type="email" id="e${row.id}" name="email" maxlength="200" value="${esc(row.email)}"><div class="acts"><button class="btn line" name="action" value="email">Save email</button></div></form><div class="acts">${button("hide", "Turn link off", true)}</div></div>`;
   }
   const isPrivate = row.permission === "private";
   const shown = publicReview(row);
@@ -232,6 +234,7 @@ async function desk(request, env) {
 
   // The automatic publish doesn't run database scripts, so the desk makes its own table.
   await env.DB.prepare(TABLE).run();
+  await makeTables(env);
 
   if (request.method === "POST") {
     if (!sameOrigin(request)) return page("Desk", "<h1>That didn’t go through</h1><p>Open the desk again and retry.</p>", 403);
@@ -243,9 +246,12 @@ async function desk(request, env) {
       const customer = field(form, "customer");
       if (customer && RELATIONS[relation] && form.get("confirmed")) {
         const token = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
-        await env.DB.prepare("INSERT INTO reviews (token, customer, project, relation) VALUES (?, ?, ?, ?)")
+        const { meta } = await env.DB.prepare("INSERT INTO reviews (token, customer, project, relation) VALUES (?, ?, ?, ?)")
           .bind(token, customer, field(form, "project"), relation).run();
+        await saveEmail(env, meta.last_row_id, form.get("email"));
       }
+    } else if (action === "email") {
+      await saveEmail(env, id, form.get("email"));
     } else if (action === "approve") {
       await env.DB.prepare("UPDATE reviews SET status='approved', approved_at=datetime('now') WHERE id=? AND status IN ('pending','hidden') AND permission IN ('full','first')").bind(id).run();
     } else if (action === "hide") {
@@ -256,7 +262,7 @@ async function desk(request, env) {
     return back("/desk");
   }
 
-  const { results } = await env.DB.prepare("SELECT * FROM reviews ORDER BY id DESC LIMIT 200").all();
+  const { results } = await env.DB.prepare("SELECT r.*, e.email FROM reviews r LEFT JOIN job_emails e ON e.review_id = r.id ORDER BY r.id DESC LIMIT 200").all();
   const origin = new URL(request.url).origin;
   const group = (title, status) => {
     const rows = results.filter((r) => r.status === status);
@@ -266,6 +272,7 @@ async function desk(request, env) {
 ${group("Waiting for your yes", "pending")}
 <form class="sheet" method="post"><h2>New customer link</h2>
 <div class="f"><label for="customer">Customer <span class="hint">Only you see this.</span></label><input type="text" id="customer" name="customer" required maxlength="${MAX.customer}"></div>
+<div class="f"><label for="email">Their email <span class="hint">Optional. Lets them sign in to leave the review, without the link.</span></label><input type="email" id="email" name="email" maxlength="200"></div>
 <div class="f"><label for="project">What you built <span class="hint">Shown with the review, like “Author website”.</span></label><input type="text" id="project" name="project" maxlength="${MAX.project}"></div>
 <div class="f"><label for="relation">Who are they?</label><select id="relation" name="relation"><option value="customer">Paying customer</option><option value="family">Paying customer, and family</option><option value="family_free">Family, and the job was free</option><option value="test">Free test build</option></select></div>
 <label class="pick f"><input type="checkbox" name="confirmed" value="1" required><span>I really did this job for them. They are not a Fiverr buyer.</span></label>

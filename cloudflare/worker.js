@@ -1,9 +1,10 @@
 // Cloudflare's file hosting ignores Range requests, which Safari needs to play
 // video. This answers them for /social/*.mp4 and gives missing pages the empty-hanger 404.
 // /api/start takes the answers from the form at /start/ (see start.js).
-// reviews.js answers /review/, /desk and /api/reviews.
+// signin.js answers /review and /review/sign-in/. reviews.js answers /review/<token>, /desk and /api/reviews.
 
 import { reviews } from "./reviews.js";
+import { signIn } from "./signin.js";
 import { takeForm } from "./start.js";
 
 const NOT_FOUND = `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title><style>
@@ -30,8 +31,8 @@ export function parseRange(header, size) {
 }
 
 export default {
-  async fetch(request, env) {
-    const answer = (await takeForm(request, env)) ?? (await reviews(request, env));
+  async fetch(request, env, ctx) {
+    const answer = (await takeForm(request, env)) ?? (await signIn(request, env, ctx)) ?? (await reviews(request, env));
     if (answer) return answer;
 
     const range = request.method === "GET" && request.headers.get("Range");
