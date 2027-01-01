@@ -154,7 +154,7 @@ Plain and a little cheeky, like a shop owner who knows the trade. Say the price,
 
 - Do give each new section one shop object and one wall color.
 - Do use deep plum text on marigold, pink and sky.
-- Do keep small white text on the darker red (#b31c10). On the lighter red it is hard to read.
+- Do keep white text on #dc3222 or darker red, like the "Best fit for you" sticker. On the lighter red (#e8432e) it is hard to read.
 - Don't use plain white cards with gray shadows, or stock icons.
 - Don't put fake reviews, client logos or numbers on the page.
 - Don't add a second 3D scene. One rail is enough for phones.
