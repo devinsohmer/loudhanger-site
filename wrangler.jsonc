@@ -17,5 +17,9 @@
   // Emails Devin when a form or review comes in.
   "send_email": [{ "name": "EMAIL" }],
   // At most 5 form sends a minute from one address.
-  "ratelimits": [{ "name": "START_LIMIT", "namespace_id": "7301", "simple": { "limit": 5, "period": 60 } }]
+  "ratelimits": [
+    { "name": "START_LIMIT", "namespace_id": "7301", "simple": { "limit": 5, "period": 60 } },
+    // At most 12 review sign-in steps a minute from one address.
+    { "name": "SIGNIN_LIMIT", "namespace_id": "7302", "simple": { "limit": 12, "period": 60 } }
+  ]
 }
