@@ -1,7 +1,7 @@
 // POST /api/start: takes the /start/ form, saves it, then emails Devin.
 
 import { check, choiceOf, summary } from '../start/questions.js';
-import { checkCode } from './codes.js';
+import { checkCode, peekCode } from './codes.js';
 import { notify } from './notify.js';
 
 const MAX_BYTES = 64 * 1024;
@@ -27,10 +27,14 @@ async function save(env, choice, clean, sendId) {
     }
     return { id: r.meta.last_row_id };
   } catch (e) {
-    // The same form sent twice, for example after a dropped connection. Answer as before.
+    // The same form sent twice, for example after a dropped connection. Answer as before,
+    // or finish redeeming/notifying if the first attempt stopped right after inserting.
     if (/UNIQUE/i.test(e.message)) {
-      const before = await env.DB.prepare('SELECT notified, code FROM intakes WHERE send_id = ?').bind(sendId).first().catch(() => null);
-      if (before) return { before: { ok: true, notified: !!before.notified, code: before.code ? JSON.parse(before.code) : null } };
+      const before = await env.DB.prepare('SELECT id, notified, code FROM intakes WHERE send_id = ?').bind(sendId).first().catch(() => null);
+      if (before && (before.notified || before.code)) {
+        return { before: { ok: true, notified: !!before.notified, code: before.code ? JSON.parse(before.code) : null } };
+      }
+      if (before) return { id: before.id };
     }
     console.error('Saving a form answer failed:', e.message);
     return {};
@@ -63,6 +67,10 @@ export async function takeForm(request, env) {
   // The typed code itself is never saved or emailed, only how it turned out.
   const typed = clean.code;
   delete clean.code;
+  if (typed) {
+    const peek = await peekCode(env, typed);
+    if (peek && (peek.invalid || peek.used)) return reply(422, { ok: false, errors: { code: peek.message } });
+  }
   const sendId = /^[\w-]{16,64}$/.test(data.sendId) ? data.sendId : null;
   const { id, before } = await save(env, choice, clean, sendId);
   if (before) return reply(200, before);

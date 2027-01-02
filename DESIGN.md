@@ -107,9 +107,9 @@ components:
 
 ## Overview
 
-A merch shop you could walk into. The page is made of things from a clothing store: a rail you can shove, hang tags on twine, woven labels, a receipt on a hanger, a fitting room curtain. Loud color, chunky friendly lettering and plain talk about price.
+A merch shop you could walk into, expanded to cover general websites too. The page is made of things from a clothing store: a rail you can shove, hang tags on twine, woven labels, a receipt on a hanger, a fitting room curtain. Loud color, chunky friendly lettering and plain talk about price.
 
-This file was written from the live code on December 31, 2026.
+This file was written from the live code on December 31, 2026 and updated January 1, 2027.
 
 ## Colors
 
@@ -121,11 +121,11 @@ This file was written from the live code on December 31, 2026.
 
 ## Typography
 
-**Bagel** is for headings, prices and the logo, always at normal weight. **Hanken** is for everything else, heavy (700 to 800) on buttons and labels. In the home page both fonts are built into the file. The demo and 404 pages load them from `assets/fonts/`.
+**Bagel** is for headings, prices and the logo, always at normal weight. **Hanken** is for everything else, heavy (700 to 800) on buttons and labels. All pages load both fonts from `assets/fonts/` (preloaded on the home page).
 
 ## Layout
 
-Content is at most 1140 px wide with 16 px side margins. Sections usually have 72 px above and below. The large layout starts at 860 px, and most grids drop to one column at 760 px.
+Content is at most 1140 px wide with 16 px side margins. Sections usually have 72 px above and below. The large layout starts at 860 px, three-column pricing tags start at 1080 px, and most grids drop to one column at 760 px.
 
 ## Elevation & Depth
 
@@ -149,13 +149,14 @@ Plain and a little cheeky, like a shop owner who knows the trade. Say the price,
 - **Hang tag:** product name, short facts, then the action. It can be flipped.
 - **Cost calculator:** rows on a receipt, ticked or crossed out with a pen.
 - **Form page (/start/):** five hang tags on a brass rail. The picked one drops, gets a red inked tick, and a pinned paper slip shows its questions. On phones the tags lie on their side. Every question lives in `start/questions.js`.
-- **Price tags:** the matching package gets the round red "Best fit for you" sticker.
+- **Reviews & Desk (/review/<token>, /desk):** sky-blue felt backdrop with pinned paper sheets matching `/start/`. Unselected rating stars use `#947e68` for >= 3:1 non-text contrast against the paper slip.
+- **Price tags:** three hang tags side-by-side on wide screens (Starter, Shop Launch, Website); the matching package gets the round red "Best fit for you" sticker.
 
 ## Do's and Don'ts
 
 - Do give each new section one shop object and one wall color.
 - Do use deep plum text on marigold, pink and sky.
-- Do keep white text on #dc3222 or darker red, like the "Best fit for you" sticker. On the lighter red (#e8432e) it is hard to read.
+- Do keep white text on #dc3222 or darker red, like the "Best fit for you" sticker and darkened `label-red.webp` woven tile. On lighter red (#e8432e) it is hard to read.
 - Don't use plain white cards with gray shadows, or stock icons.
 - Don't put fake reviews, client logos or numbers on the page.
 - Don't add a second 3D scene. One rail is enough for phones.

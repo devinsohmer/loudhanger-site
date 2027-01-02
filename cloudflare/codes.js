@@ -31,6 +31,32 @@ async function findCode(env, typed) {
   return null;
 }
 
+// Non-destructive check before saving the form, so typos can be fixed before submit.
+// Returns null for empty, {ok: false, invalid: true, message}, {ok: false, used: true, message},
+// {ok: false, error: true} on unexpected errors, or {ok: true, entry, hash}. Never throws.
+export async function peekCode(env, code) {
+  try {
+    const typed = clean(code);
+    if (!typed) return null;
+    if (typed.length > 64) {
+      return { ok: false, invalid: true, message: "That code didn’t work. Check for typos, or clear the box to send without a code." };
+    }
+    const found = await findCode(env, typed);
+    if (!found) {
+      return { ok: false, invalid: true, message: "That code didn’t work. Check for typos, or clear the box to send without a code." };
+    }
+    await env.DB.prepare(TABLE).run();
+    const used = await env.DB.prepare("SELECT 1 FROM code_uses WHERE code_hash = ?").bind(found.hash).first();
+    if (used) {
+      return { ok: false, used: true, message: "That code has already been used. Clear the box to send without a code." };
+    }
+    return { ok: true, entry: found.entry, hash: found.hash };
+  } catch (e) {
+    console.error("code peek failed:", e.message);
+    return { ok: false, error: true };
+  }
+}
+
 // Call once per sent form, after the answers are saved: a code that works is used up.
 // Returns null for an empty box, {ok: false, message}, or
 // {ok: true, label, price, tax, total, practice, payUrl, message}. Never throws.

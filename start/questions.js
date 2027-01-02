@@ -84,13 +84,13 @@ export const CHOICES = [
       },
       {
         id: 'about', type: 'long', required: true,
-        label: 'Describe the business or idea you want to turn into a website',
+        label: 'What is this website about?',
         help: 'What it is, who it’s for, and what makes it yours. A few sentences is plenty.',
       },
       {
         id: 'books', type: 'long', required: true, when: { id: 'kind', is: ['An author or a book'] },
-        label: 'List your books, with the Amazon link for each one',
-        help: 'One book per line: title, then the link. Add “series” or “coming soon” if that fits.',
+        label: 'List your books, with a link for each one (if you have one)',
+        help: 'One book per line: title, then your Amazon, Bookshop or store link. Add “series” or “coming soon” if it isn’t out yet.',
       },
       {
         id: 'readers', type: 'text', when: { id: 'kind', is: ['An author or a book'] },
@@ -171,12 +171,12 @@ export const CHOICES = [
 export const COMMON = [
   { id: 'name', type: 'text', required: true, label: 'Your name', autocomplete: 'name' },
   { id: 'email', type: 'email', required: true, label: 'Best email for you', autocomplete: 'email' },
-  { id: 'brand', type: 'text', label: 'Name of your shop, brand or business', autocomplete: 'organization' },
+  { id: 'brand', type: 'text', label: 'Name of your shop, brand, pen name or business', autocomplete: 'organization' },
   { id: 'domain', type: 'text', label: 'Web address you own or want', help: 'For example: yourname.com. Leave it blank if you don’t have one.' },
   { id: 'date', type: 'text', label: 'Is there a date you need it by?' },
   { id: 'never', type: 'text', label: 'Anything it should never say or show?' },
   { id: 'notes', type: 'long', label: 'Anything else I should know?' },
-  { id: 'code', type: 'text', label: 'Have a code? Type it here', autocomplete: 'off' },
+  { id: 'code', type: 'text', label: 'Have a code? Type it here', help: 'Leave blank unless Devin sent you a one-time code.', autocomplete: 'off' },
 ];
 
 export const LIMIT = { text: 500, email: 254, long: 6000 };
