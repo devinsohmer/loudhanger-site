@@ -316,7 +316,7 @@ nav.wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;
 @media (max-width:360px){.rack{gap:4px}.rack button{min-width:0;padding:8px 9px;font-size:13.5px}}
 /* Hang tag */
 .hang-tag:focus{outline:none}
-.tag-hold{position:relative;z-index:4;width:min(100% - 24px,470px);margin:0 auto;display:none;perspective:1500px}
+.tag-hold{position:relative;z-index:10;width:min(100% - 24px,470px);margin:0 auto;display:none;perspective:1500px}
 .tag-hold.open{display:block;margin-top:-128px;padding-bottom:30px}
 .hero-stage.has-tag .rack-row{opacity:0;pointer-events:none;visibility:hidden}
 .twine{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
@@ -347,7 +347,7 @@ nav.wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;
 .tag-hold.drop .hang-tag{animation:tagdrop .95s cubic-bezier(.25,.8,.35,1)}
 @keyframes tagdrop{0%{transform:translateY(-70px) rotate(9deg) rotateY(64deg);opacity:0}25%{opacity:1}45%{transform:rotate(-4.2deg) rotateY(-14deg)}70%{transform:rotate(1.8deg) rotateY(5deg)}100%{transform:none}}
 
-.hero-band{position:relative;background:var(--plum);color:#fff;padding:14px 0 38px}
+.hero-band{position:relative;z-index:1;background:var(--plum);color:#fff;padding:14px 0 38px}
 @media (max-width:859px){
  .hero-copy{display:flex;flex-direction:column-reverse}
  .hero-copy .acts{margin-bottom:20px}
