@@ -88,7 +88,7 @@ textarea{min-height:150px;resize:vertical}
 .pick input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#3a0f3f}
 .stars{display:flex;flex-direction:row-reverse;justify-content:flex-end}
 .stars input{position:absolute;opacity:0;width:1px;height:1px}
-.stars label{margin:0;padding:0 5px 0 0;font-size:46px;line-height:1.1;color:#cbb9a2;cursor:pointer}
+.stars label{margin:0;padding:0 5px 0 0;font-size:46px;line-height:1.1;color:#947e68;cursor:pointer}
 .stars input:checked~label,.stars label:hover,.stars label:hover~label{color:#d5281a}
 .stars input:focus-visible+label{outline:3px solid #3a0f3f;border-radius:8px}
 .btn{position:relative;min-height:52px;padding:12px 26px;border-radius:999px;border:2px solid #3a0f3f;background:#3a0f3f;color:#fff;font:800 17px/1.3 Hanken,sans-serif;cursor:pointer}
@@ -102,7 +102,7 @@ a{color:inherit}:focus-visible{outline:3px solid #d5281a;outline-offset:3px}`;
 
 function page(title, body, status = 200, extra = {}) {
   return new Response(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)} · Loud Hanger</title><style>${CSS}</style></head><body><div class="bar"><div class="wrap"><a href="/">Loud Hanger</a></div></div><main class="wrap">${body}</main></body></html>`,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)} · Loud Hanger</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffc21a'/%3E%3Cpath d='M26 18a6 6 0 1 1 8 6c-2 1-2 2-2 5L10 44c-3 2-2 5 1 5h42c3 0 4-3 1-5L32 29' fill='none' stroke='%233a0f3f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><style>${CSS}</style></head><body><div class="bar"><div class="wrap"><a href="/">Loud Hanger</a></div></div><main class="wrap">${body}</main></body></html>`,
     {
       status,
       headers: {
@@ -225,6 +225,12 @@ async function desk(request, env) {
     return page("Desk", `<h1>The desk isn’t set up yet</h1><p>It needs a password of at least ${MIN_PASSWORD} characters.</p>`, 503);
   }
   if (!(await allowed(request, env))) {
+    if (request.headers.get("Authorization") && env.DESK_LIMIT) {
+      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+      if (!(await env.DESK_LIMIT.limit({ key: ip })).success) {
+        return page("Too many tries", "<h1>Too many tries</h1><p>Wait a minute and try again.</p>", 429);
+      }
+    }
     return page("Desk", "<h1>Devin only</h1><p>Reload the page to enter the password.</p>", 401, {
       "WWW-Authenticate": 'Basic realm="Loud Hanger desk", charset="UTF-8"',
     });

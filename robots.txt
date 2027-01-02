@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /desk
+Disallow: /review
+Disallow: /api/
 
 Sitemap: https://loudhanger.com/sitemap.xml
